@@ -1,0 +1,233 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N%（エヌパーセント）｜1.2億人の中で、あなたは何%？統計で自分の位置がわかるアプリ</title>
+<meta name="description" content="年収、身長、睡眠時間から、SNS、カラオケ、筋トレ、海外旅行、ボランティアまで。100以上の項目で、あなたの日常を同年代と比べられる、統計でわかる位置確認アプリ「N%（エヌパーセント）」。登録なしで使えます。iPhone用です。">
+<link rel="canonical" href="https://flangt.github.io/n-percent/">
+<meta name="theme-color" content="#E60012">
+<meta property="og:title" content="N%（エヌパーセント）｜1.2億人の中で、あなたは何%？統計で自分の位置がわかるアプリ">
+<meta property="og:description" content="年収、身長、睡眠時間から、SNS、カラオケ、筋トレ、海外旅行、ボランティアまで。100以上の項目で、あなたの日常を同年代と比べられる、統計でわかる位置確認アプリ「N%（エヌパーセント）」。登録なしで使えます。iPhone用です。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flangt.github.io/n-percent/">
+<meta property="og:image" content="https://flangt.github.io/n-percent/img/icon.png">
+<meta name="twitter:card" content="summary">
+<style>
+@font-face{font-family:"Dela Gothic One";src:url(fonts/dela.woff2) format("woff2");font-display:swap}
+:root{--red:#E60012;--red2:#C8000F;--deep:#8E000A;--yel:#FFD400;--paper:#F5F0E8;--ink:#1A1A1A;--mute:#6B655E;--line:#E2DACD;--mag:#C0148F;--org:#C83400;--pur:#7316C8;--blue:#4D7FE0;--teal:#0E8A73}
+*{box-sizing:border-box}html{color-scheme:light}
+body{margin:0;background:var(--paper);background-image:radial-gradient(rgba(26,26,26,.09) 1px,transparent 1.2px);background-size:18px 18px;color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative}
+.dela{font-family:"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif;font-weight:400;letter-spacing:.01em}
+.pct{position:absolute;font-family:"Dela Gothic One",sans-serif;line-height:1;color:rgba(0,0,0,.09);pointer-events:none;user-select:none}
+/* header */
+.top{position:absolute;left:0;right:0;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-size:15px}
+.logo img{width:36px;height:36px;border-radius:9px;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.top small{font-size:11px;color:rgba(255,255,255,.8)}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#F2312A 0%,var(--red) 45%,var(--red2) 100%);color:#fff;padding:78px 0 0;clip-path:polygon(0 0,100% 0,100% calc(100% - 46px),0 100%)}
+.hero .pct{font-size:520px;right:-120px;top:20px}
+.hero .wrap{display:grid;gap:8px}
+.kick{justify-self:start;background:var(--yel);color:var(--ink);font-weight:900;font-size:12px;letter-spacing:.08em;border-radius:99px;padding:3px 12px}
+h1{margin:12px 0 6px;font-size:36px;line-height:1.25;text-shadow:0 4px 0 var(--deep)}
+h1 .y{color:var(--yel);font-size:1.5em;display:inline-block;transform:rotate(-2deg)}
+.lead{font-size:15px;margin:4px 0 6px;color:rgba(255,255,255,.95)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.chips span{background:#fff;color:var(--red);font-weight:900;font-size:13px;border-radius:99px;padding:3px 12px;box-shadow:0 3px 0 var(--deep)}
+.chips .more{background:var(--yel);color:var(--deep)}
+.cta{display:flex;align-items:center;gap:12px;margin:16px 0 0;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--red);text-decoration:none;font-weight:900;border-radius:16px;padding:13px 22px;font-size:16px;box-shadow:0 5px 0 var(--deep)}
+.btn svg{width:20px;height:20px}
+.cta small{font-size:12px;color:rgba(255,255,255,.85);font-weight:700}
+.stage{position:relative;height:560px;margin-top:22px}
+.stage .ph{position:absolute;left:50%;top:0;width:270px;transform:translateX(-56%) rotate(-3deg);filter:drop-shadow(0 18px 30px rgba(80,0,0,.35))}
+.float{position:absolute;z-index:2;border-radius:18px;color:#fff;padding:12px 16px 10px;border:4px solid #fff;box-shadow:0 14px 30px rgba(80,0,0,.3);line-height:1.2}
+.float small{display:block;font-size:11px;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;font-weight:900;opacity:.92}
+.float b{display:block;font-size:42px;margin-top:4px}.float b i{font-style:normal;font-size:.45em}
+.float em{display:block;font-style:normal;font-weight:900;font-size:13px;margin-top:2px}
+.f1{background:var(--org);right:2px;top:40px;transform:rotate(5deg)}
+.f2{background:var(--pur);left:0;top:250px;transform:rotate(-6deg)}
+/* statement */
+.state{padding:44px 0 10px;text-align:center}
+.state p{font-size:19px;font-weight:900;line-height:1.7;margin:0}
+.state p mark{background:linear-gradient(transparent 60%,var(--yel) 60%);color:inherit}
+/* sections */
+section{padding:66px 0 8px;position:relative}
+.no{font-size:13px;color:var(--red);display:flex;align-items:center;gap:8px}
+.no:before{content:"";width:14px;height:4px;background:var(--red);transform:skewX(-20deg)}
+h2{font-size:27px;line-height:1.4;margin:4px 0 14px}
+h2 .r{color:var(--red)}
+p{margin:0 0 12px}
+.two{display:grid;gap:18px}
+.phone{width:280px;margin:0 auto;filter:drop-shadow(0 16px 28px rgba(60,20,0,.18))}
+/* dots card */
+.dots{background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(60,40,20,.08);margin-top:6px}
+.dots .hd{display:flex;justify-content:space-between;font-weight:900;font-size:14px}
+.dots .hd span{color:var(--mag)}
+.grid{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:12px 0 10px}
+.grid i{aspect-ratio:1;border-radius:50%;background:#E6DDCF}
+.grid i.a{background:var(--mag)}.grid i.b{background:#B8AC9C}.grid i.me{background:#fff;box-shadow:inset 0 0 0 3px var(--mag)}
+.dots .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;font-weight:800;color:var(--mute)}
+.dots .lg b{color:var(--mag)}
+/* genres */
+.genres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.genres div{background:#fff;border-radius:14px;padding:12px 8px 10px;text-align:center;font-weight:900;font-size:13px;line-height:1.35;box-shadow:0 4px 12px rgba(60,40,20,.06)}
+.genres div:after{content:"";display:block;height:4px;width:56%;margin:8px auto 0;border-radius:4px;background:var(--c)}
+/* rare cards */
+.rares{position:relative;height:500px;margin-top:4px}
+.rc{position:absolute;width:82%;border-radius:20px;border:5px solid #fff;color:#fff;padding:14px 18px;box-shadow:0 14px 30px rgba(60,20,0,.18);overflow:hidden;line-height:1.2}
+.rc .pct{font-size:240px;right:-30px;top:-40px;color:rgba(0,0,0,.12)}
+.rc small{display:block;font-size:12px;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;font-weight:900;position:relative;line-height:1.45}
+.rc .lb{font-size:16px;margin-top:8px;display:block;position:relative}
+.rc b{display:block;font-size:56px;position:relative;margin-top:2px}.rc b i{font-style:normal;font-size:.42em}
+.rc em{font-style:normal;font-size:16px;position:relative}
+.rc1{background:var(--org);left:0;top:0;transform:rotate(-3deg)}
+.rc2{background:var(--mag);right:0;top:165px;transform:rotate(2.5deg)}
+.rc3{background:var(--pur);left:2%;top:330px;transform:rotate(-1.5deg)}
+.cap{font-size:11px;color:var(--mute);text-align:right;margin-top:6px}
+/* feature duo */
+.duo{display:grid;gap:12px;margin-top:8px}
+.fc{background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(60,40,20,.07);position:relative;overflow:hidden}
+.fc .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;margin-bottom:10px}
+.fc h3{margin:0 0 6px;font-size:19px;line-height:1.45}
+.fc p{margin:0;font-size:14px;color:#3d3833}
+.fc .pct{font-size:200px;right:-40px;bottom:-70px;color:rgba(230,0,18,.06)}
+/* data */
+.data{display:grid;gap:10px;margin-top:10px}
+.dl{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:14px 16px;text-decoration:none;box-shadow:0 6px 16px rgba(60,40,20,.06);border:2px solid transparent;transition:border-color .15s}
+.dl:hover{border-color:var(--red)}
+.dl i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--paper);display:grid;place-items:center;color:var(--red);font-style:normal}
+.dl b{display:block;font-size:15px}.dl small{color:var(--mute);font-size:12px}
+.dl:after{content:"→";margin-left:auto;color:var(--red);font-weight:900}
+.src{font-size:13px;color:var(--mute);background:#fff;border-left:4px solid var(--red);border-radius:0 12px 12px 0;padding:12px 14px;margin-top:16px}
+/* final */
+.final{margin-top:86px;background:linear-gradient(160deg,#F2312A,var(--red) 50%,var(--red2));color:#fff;position:relative;overflow:hidden;clip-path:polygon(0 46px,100% 0,100% 100%,0 100%);padding:96px 0 56px;text-align:center}
+.final .pct{font-size:460px;left:-90px;bottom:-150px}
+.final .icon{width:76px;height:76px;border-radius:18px;margin:0 auto 14px;box-shadow:0 0 0 3px #fff}
+.final h2{font-size:30px;text-shadow:0 4px 0 var(--deep);margin-bottom:10px}
+.final h2 .y{color:var(--yel)}
+.final p{font-size:14px;opacity:.95}
+.pill{display:inline-block;margin-top:18px;background:linear-gradient(180deg,#6E9BF0,#3E6FD6);color:#fff;font-weight:900;border-radius:99px;padding:8px 22px;font-size:14px;box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 26px rgba(120,170,255,.8)}
+footer{font-size:12px;color:var(--mute);text-align:center;padding:20px}
+footer a{margin:0 8px}
+@media(min-width:900px){
+ .hero{padding-top:92px;clip-path:polygon(0 0,100% 0,100% calc(100% - 80px),0 100%)}
+ .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}
+ .hero-copy{padding-bottom:110px}
+ h1{font-size:50px}
+ .stage{height:700px;margin:0}
+ .stage .ph{width:340px;top:10px}
+ .float b{font-size:52px}
+ .f1{right:-10px;top:90px}.f2{left:-20px;top:360px}
+ .state p{font-size:24px}
+ h2{font-size:34px}
+ .two{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+ .two.rev>:first-child{order:2}
+ .phone{width:330px}
+ .duo{grid-template-columns:1fr 1fr}
+ .data{grid-template-columns:1fr 1fr}
+ .final h2{font-size:42px}
+}
+</style></head><body>
+<div class="top"><div class="wrap"><a class="logo dela" href="/"><img src="img/icon.png" alt="">N%</a><small>by FLANGT</small></div></div>
+
+<header class="hero">
+ <span class="pct" aria-hidden="true">%</span>
+ <div class="wrap">
+  <div class="hero-copy">
+   <span class="kick">統計でわかる、あなたの位置</span>
+   <h1 class="dela">1.2億人の中で、<br>あなたは<span class="y">何%？</span></h1>
+   <p class="lead">年収、身長、睡眠時間から、SNS、カラオケ、筋トレ、海外旅行、ボランティアまで。100以上の項目で、あなたの日常を同年代と比べられます。</p>
+   <div class="chips"><span>身長</span><span>体重</span><span>睡眠時間</span><span>筋トレ</span><span>年収</span><span>SNS</span><span>カラオケ</span><span>海外旅行</span><span class="more">ほか100以上</span></div>
+   <div class="cta"><a class="btn" href="https://apps.apple.com/jp/app/id6834828485"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>App Storeで見る</a><small>iPhone用アプリ・登録なし</small></div>
+  </div>
+  <div class="stage">
+   <img class="ph" src="img/p-result.webp" alt="結果画面。筋トレで上位1.9%以内と表示" width="720" height="1398">
+   <div class="float f1 dela"><small>握力 ／ 30〜34歳・男性の中で</small><b>5.8<i>%</i></b><em>レアな側。</em></div>
+   <div class="float f2 dela"><small>身長 ／ 30〜39歳・男性の中で</small><b>0.1<i>%未満</i></b><em>かなり高い側。</em></div>
+  </div>
+ </div>
+</header>
+
+<div class="wrap state"><p>N%は、統計データをもとに、<br>あなたが<mark>「全体の何%か」</mark>が<br>ひと目でわかるアプリです。</p></div>
+
+<main class="wrap">
+<section class="two">
+ <div><div class="no dela">01</div>
+ <h2 class="dela">選ぶだけで、<br><span class="r">秒で</span>わかる。</h2>
+ <p>答えは選択肢から選ぶだけ。登録もいりません。結果は「上位○%」と「100人なら何番目か」で表示します。</p>
+ <div class="dots"><div class="hd">同年代の男性100人なら<span>あなたは2番目</span></div><div class="grid" id="grid"></div><div class="lg"><b>● 週4日以上 2人</b><span>● 週2〜3日まで 15人</span><span>● 年に0日 83人</span></div></div>
+ <p class="cap">表示例：筋トレ（35〜39歳・男性）</p></div>
+ <img class="phone" src="img/p-question.webp" alt="質問画面。1日の平均睡眠時間を選択肢から選ぶ" width="720" height="1220" loading="lazy">
+</section>
+
+<section class="two rev">
+ <div><div class="no dela">02</div>
+ <h2 class="dela">9つのジャンル、<br><span class="r">100以上</span>の項目。</h2>
+ <p>思いもよらない項目で、あなたが「レア」かもしれません。</p>
+ <div class="genres">
+  <div style="--c:#E0A100">お金・仕事</div><div style="--c:#E2620B">からだ・体力</div><div style="--c:#D61F69">趣味・娯楽</div>
+  <div style="--c:#3D7BE0">SNS</div><div style="--c:#1E9A5A">スポーツ</div><div style="--c:#7316C8">旅行・行楽</div>
+  <div style="--c:#0E8A73">学習・<br>自己啓発</div><div style="--c:#8A6A4A">暮らし</div><div style="--c:#E60012">ボランティア</div>
+ </div></div>
+ <img class="phone" src="img/p-list.webp" alt="趣味・娯楽の項目一覧" width="720" height="1242" loading="lazy">
+</section>
+
+<section class="two">
+ <div><div class="no dela">03</div>
+ <h2 class="dela">「普通」じゃない<br>自分が<span class="r">見つかる</span>。</h2>
+ <p>答えるほど、あなたの「一番レア」が見えてきます。自分では気づかなかった少数派な一面がわかるかも。</p>
+ <div class="rares">
+  <div class="rc rc1 dela"><span class="pct">%</span><small>握力 ／ 55〜59kg　30〜34歳・男性の中で</small><span class="lb">上位約</span><b>5.8<i>%</i></b><em>レアな側。</em></div>
+  <div class="rc rc2 dela"><span class="pct">%</span><small>筋トレ ／ 年に200日以上　35〜39歳・男性の中で</small><span class="lb">上位</span><b>1.9<i>%以内</i></b><em>かなりレア。</em></div>
+  <div class="rc rc3 dela"><span class="pct">%</span><small>身長 ／ 190cm以上　30〜39歳・男性の中で</small><span class="lb">高い方から</span><b>0.1<i>%未満</i></b><em>かなり高い側。</em></div>
+ </div>
+ <p class="cap">アプリの結果画面の表示例</p></div>
+ <img class="phone" src="img/p-history.webp" alt="履歴画面。答えた項目がレアな順に並ぶ" width="720" height="1383" loading="lazy">
+</section>
+
+<section class="two rev">
+ <div><div class="no dela">04</div>
+ <h2 class="dela">毎日1問、<br><span class="r">今日のN%</span>。</h2>
+ <p>日替わりのお題に答えるだけの、ちょっとしたお楽しみ。予想とズレて、つい悔しくなる。</p></div>
+ <img class="phone" src="img/p-today.webp" alt="ホーム画面。今日のN%のお題" width="720" height="1397" loading="lazy">
+</section>
+
+<section>
+ <div class="no dela">05</div>
+ <h2 class="dela">みんなで、<span class="r">盛り上がる</span>。</h2>
+ <div class="duo">
+  <div class="fc"><span class="pct">%</span><div class="ico" style="background:var(--red)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M3 9a9 9 0 0 1 1.5-4M21 15a9 9 0 0 1-1.5 4"/></svg></div><h3 class="dela">スマホを回して、みんなで比べよう</h3><p>飲み会や家族の集まりで、話題に困った時の切り札に。友達の答えは保存されません。</p></div>
+  <div class="fc"><span class="pct">%</span><div class="ico" style="background:var(--blue)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-6 6M20 10h-8a8 8 0 0 0-8 8"/></svg></div><h3 class="dela">結果をシェア</h3><p>結果を画像1枚にして、SNSやLINEで共有できます。</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="no dela">06</div>
+ <h2 class="dela">ちゃんとした<span class="r">データ</span>で計算。</h2>
+ <p>数字は、公的な統計データをもとに計算しています。項目ごとに出典を表示しています。</p>
+ <p style="font-weight:800;margin-top:18px">アプリのデータの一部は、このサイトでも見られます。</p>
+ <div class="data">
+  <a class="dl" href="/height/"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg></i><div><b>身長の平均と、あなたの位置</b><small>年代別・男女別の早見表と計算ツール</small></div></a>
+  <a class="dl" href="/grip-strength/"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M7 8v8M17 8v8M3 10v4M21 10v4"/></svg></i><div><b>握力の平均と、あなたの位置</b><small>年代別・男女別の早見表と計算ツール</small></div></a>
+ </div>
+ <p class="src">※表示する割合は統計にもとづく目安です。</p>
+</section>
+</main>
+
+<div class="final">
+ <span class="pct" aria-hidden="true">%</span>
+ <div class="wrap">
+  <img class="icon" src="img/icon.png" alt="N%のアイコン">
+  <h2 class="dela">1.2億人の中で、<br>あなたは<span class="y">何%？</span></h2>
+  <p>普通のつもりが、実は少数派かも。</p>
+  <a class="btn" href="https://apps.apple.com/jp/app/id6834828485">App Storeで見る</a><br>
+  <span class="pill">登録なしで、すぐ使える</span>
+ </div>
+</div>
+<footer><a href="https://flangt.github.io/npercent/privacy-policy.html">プライバシーポリシー</a><a href="/">FLANGT</a><br>© 2026 FLANGT</footer>
+<script>
+(function(){var g=document.getElementById('grid');if(!g)return;var h='';for(var i=0;i<100;i++){var c=i===1?'a me':(i<2?'a':(i<17?'b':''));h+='<i class="'+c+'"></i>'}g.innerHTML=h})();
+</script>
+</body></html>
