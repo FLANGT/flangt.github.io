@@ -1,0 +1,306 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ヒューマンコスト｜人との時間を記録して、価値ある気づきに変える日記アプリ</title>
+<meta name="description" content="「記憶」はあいまい、「記録」は正直。人との時間が自分にどんな影響を与えているか。誰と会い、どう感じたかを記録して、カレンダーや人ごとの推移で見返し、価値ある気づきに変える日記アプリ「ヒューマンコスト」。iPhone用です。">
+<link rel="canonical" href="https://flangt.github.io/human-cost/">
+<meta name="theme-color" content="#F7FAF6">
+<meta property="og:title" content="ヒューマンコスト｜人との時間を記録して、価値ある気づきに変える日記アプリ">
+<meta property="og:description" content="「記憶」はあいまい、「記録」は正直。人との時間が自分にどんな影響を与えているか。誰と会い、どう感じたかを記録して、カレンダーや人ごとの推移で見返し、価値ある気づきに変える日記アプリ「ヒューマンコスト」。iPhone用です。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flangt.github.io/human-cost/">
+<meta property="og:image" content="https://flangt.github.io/human-cost/img/icon.png">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--bg:#F7FAF6;--mint:#E3F1E7;--mint2:#D2EBDB;--ink:#123F30;--text:#24302B;--mute:#5E6B65;--green:#1E8A5A;--glow:#36D592;--orange:#E2620B;--lime:#D9F25E;--blue:#3D4FE0}
+*{box-sizing:border-box}html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative}
+/* fades: illustrations never end with a hard edge */
+.fb{-webkit-mask-image:linear-gradient(#000 72%,transparent 98%);mask-image:linear-gradient(#000 72%,transparent 98%)}
+.fx{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(#000 55%,transparent 92%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(#000 55%,transparent 92%);mask-composite:intersect}
+.fl{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%),linear-gradient(#000 65%,transparent 96%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 18%),linear-gradient(#000 65%,transparent 96%);mask-composite:intersect}
+.fb2{-webkit-mask-image:linear-gradient(#000 55%,transparent 92%);mask-image:linear-gradient(#000 55%,transparent 92%)}
+/* header bar */
+.top{position:absolute;left:0;right:0;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;color:var(--ink);font-size:15px}
+.logo img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 1px rgba(18,63,48,.08)}
+.top small{font-size:11px;color:var(--mute)}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 80% 10%,#DDEFF6 0%,rgba(221,239,246,0) 55%),radial-gradient(90% 70% at 0% 100%,#F4EDDD 0%,rgba(244,237,221,0) 60%),var(--mint);padding-top:70px}
+.hero .wrap{display:grid;gap:4px}
+.pill{display:inline-block;justify-self:start;background:#fff;border:2px solid var(--glow);box-shadow:0 0 14px rgba(54,213,146,.35);color:var(--green);font-weight:900;font-size:13px;letter-spacing:.12em;border-radius:99px;padding:4px 14px}
+h1{margin:12px 0 0;font-size:34px;line-height:1.35;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+h1 em,h2 em{font-style:normal;color:var(--orange);background:linear-gradient(transparent 62%,var(--lime) 62%)}
+.lead{font-size:15px;margin:8px 0 4px}
+.cta{display:flex;align-items:center;gap:12px;margin:14px 0 4px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:13px 22px;font-size:15px;box-shadow:0 8px 20px rgba(18,63,48,.18)}
+.btn svg{width:20px;height:20px}
+.cta small{font-size:12px;color:var(--mute)}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(247,250,246,0),var(--bg));z-index:6;pointer-events:none}
+/* hero stage: phone + people */
+.stage{position:relative;height:560px;margin-top:10px}
+.stage .p{position:absolute;bottom:0;height:500px;width:auto;max-width:none;filter:drop-shadow(0 10px 18px rgba(18,63,48,.12))}
+.stage .w{left:-6px;z-index:1}
+.stage .m{right:-4px;z-index:1;height:520px}
+.phone{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);width:244px;height:520px;background:#1d2420;border-radius:40px;padding:9px;z-index:2;box-shadow:0 24px 60px rgba(18,63,48,.28)}
+.scr{background:#F4F8F5;border-radius:32px;height:100%;overflow:hidden;position:relative;padding:34px 12px 0;font-size:10px;line-height:1.45}
+.scr:before{content:"";position:absolute;left:50%;top:9px;width:74px;height:20px;border-radius:12px;background:#1d2420;transform:translateX(-50%)}
+.scr .bar{position:absolute;top:10px;left:18px;font-weight:800;font-size:11px;color:#1d2420}
+.done{background:#E6F4EB;border-radius:10px;padding:6px 8px;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+.done small{display:block;font-weight:500;color:var(--mute);font-size:9px}
+.qq{font-weight:900;color:var(--ink);margin:8px 0 6px;font-size:10px}
+.pm{background:#fff;border-radius:12px;padding:7px;display:grid;grid-template-columns:1fr 1fr;gap:5px;box-shadow:0 2px 8px rgba(18,63,48,.06)}
+.pm div{border-radius:8px;padding:7px 6px;min-height:72px;font-weight:900;color:#1d2a25;font-size:10px;line-height:1.35}
+.pm span{display:inline-block;margin-top:5px;background:#fff;border:1.5px solid #9ADBBE;border-radius:99px;padding:0 6px;font-size:8.5px}
+.pm .a{background:#ECE6FB}.pm .b{background:#FFF4CF}.pm .c{background:#F1E8DA}.pm .d{background:#FCE4EE}
+.sl{display:flex;align-items:center;gap:6px;margin-top:10px;font-weight:800;color:var(--ink)}
+.sl i{flex:1;height:5px;border-radius:9px;background:linear-gradient(90deg,#dfe6e2 55%,var(--orange) 55%,var(--orange) 72%,#dfe6e2 72%);position:relative}
+.sl i:after{content:"";position:absolute;left:72%;top:50%;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid var(--orange);transform:translate(-50%,-50%)}
+.sl b{color:var(--orange)}
+.chipbar{position:absolute;z-index:4;left:50%;bottom:34px;transform:translateX(-50%);background:#fff;border-radius:18px;padding:10px 12px;box-shadow:0 14px 34px rgba(18,63,48,.2);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.chipbar b{font-size:13px;color:var(--ink);margin-right:2px}
+.chipbar span{border:2px solid #CDEBDC;border-radius:99px;padding:3px 12px;font-weight:900;font-size:15px;color:var(--ink)}
+.chipbar .on{border-color:var(--orange);box-shadow:0 0 0 4px rgba(226,98,11,.14);transform:translateY(-6px) rotate(-3deg);background:#FFF8F2}
+/* sections */
+section{padding:72px 0 8px;position:relative}
+.kick{font-size:12px;font-weight:900;letter-spacing:.18em;color:var(--green)}
+h2{font-size:26px;line-height:1.45;font-weight:900;color:var(--ink);margin:6px 0 14px}
+p{margin:0 0 12px}
+.big-quote{font-size:21px;font-weight:900;color:var(--ink);line-height:1.6;margin:0 0 6px}
+.big-quote span{display:block}
+.big-quote b{color:var(--orange)}
+.big-quote i{font-style:normal;color:var(--blue)}
+/* WHY: crowd */
+.crowd{margin:18px -20px 0;position:relative}
+.crowd img{width:100%}
+/* matrix with peeking person */
+.mxwrap{position:relative;padding-top:120px;margin-top:6px}
+.mxwrap .peek{position:absolute;right:-6px;top:0;width:210px;z-index:0}
+.mx{background:#fff;border-radius:22px;padding:18px 16px 16px;box-shadow:0 10px 30px rgba(18,63,48,.10);position:relative;z-index:1}
+.mx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.q{border-radius:14px;padding:14px 12px;min-height:116px}
+.q b{display:block;font-size:15px;line-height:1.4;color:#1d2a25}
+.q small{display:block;font-size:11px;color:#5b5f5d;margin-top:4px;line-height:1.5}
+.q1{background:#ECE6FB}.q2{background:#FFF4CF}.q3{background:#F1E8DA}.q4{background:#FCE4EE}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{display:inline-flex;align-items:center;background:#fff;border:1.5px solid #9ADBBE;border-radius:99px;font-size:11px;font-weight:800;padding:2px 9px;color:var(--ink)}
+.axis{display:flex;justify-content:space-between;font-size:11px;font-weight:900;color:#fff;margin:10px 2px 0}
+.axis span{background:var(--green);border-radius:99px;padding:1px 10px}
+.mx-cap{font-size:12px;color:var(--mute);margin:10px 0 0}
+.link{display:inline-block;margin-top:6px;font-weight:800;color:var(--green);font-size:14px}
+/* insight with person behind cards */
+.inwrap{position:relative;padding-top:150px}
+.inwrap .peek{position:absolute;left:50%;transform:translateX(-50%);top:0;width:280px;z-index:0}
+.cards{display:grid;gap:12px;position:relative;z-index:1}
+.ic{background:#fff;border:2px solid #8FE3BE;box-shadow:0 0 18px rgba(54,213,146,.25);border-radius:18px;padding:14px 16px}
+.ic .who{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--ink)}
+.ic .tag{font-size:11px;border:1.5px solid #8FE3BE;border-radius:99px;padding:0 8px;color:var(--green)}
+.ic .num{margin-left:auto;font-size:20px;font-weight:900}
+.ic .t{font-size:12px;font-weight:800;color:var(--green);margin-top:4px}
+.ic .s{font-size:17px;font-weight:900;line-height:1.5;color:#1d2a25}
+.plus{color:var(--orange)}.minus{color:var(--blue)}
+.shot{border-radius:22px;overflow:hidden;box-shadow:0 12px 32px rgba(18,63,48,.10);background:#EAF4EE;position:relative;z-index:1}
+/* decision with pair behind */
+.dewrap{position:relative;padding-top:190px}
+.dewrap .peek{position:absolute;right:0;top:0;width:250px;z-index:0}
+/* steps */
+.stwrap{display:grid;gap:4px}
+.steps{display:grid;gap:10px;margin-top:4px}
+.st{display:flex;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:14px 16px}
+.st i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-weight:900;display:grid;place-items:center;font-size:18px}
+.st b{display:block;font-size:16px;color:var(--ink)}.st small{color:var(--mute);font-size:12px}
+.pair{width:300px;margin:0 auto -10px}
+/* privacy band */
+.band{background:linear-gradient(180deg,var(--bg) 0%,var(--mint) 18%,var(--mint) 82%,var(--bg) 100%);margin-top:72px;padding:64px 0 40px}
+.band section{padding-top:0}
+.safety-art{margin:8px -10px 0}
+.safe{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;position:relative;z-index:1}
+.sf{background:#fff;border-radius:16px;padding:16px 12px;text-align:center;box-shadow:0 6px 18px rgba(18,63,48,.06)}
+.sf .ico{width:44px;height:44px;margin:0 auto 6px;border-radius:50%;border:2px solid var(--glow);display:grid;place-items:center;color:var(--green)}
+.sf b{display:block;font-size:14px;color:var(--ink);line-height:1.4}.sf small{font-size:11px;color:var(--mute)}
+/* for you */
+.foryou{display:grid}
+.foryou .think{width:230px;justify-self:end;margin:-20px -6px -40px 0;position:relative;z-index:0}
+.for{list-style:none;padding:0;margin:0;display:grid;gap:8px;position:relative;z-index:1}
+.for li{background:#fff;border-radius:12px;padding:10px 14px 10px 40px;position:relative;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(18,63,48,.05)}
+.for li:before{content:"";position:absolute;left:14px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 3px #fff,0 0 0 1.5px var(--green)}
+.note{font-size:13px;color:var(--mute);background:#fff;border-left:4px solid var(--glow);border-radius:0 12px 12px 0;padding:12px 14px;margin-top:18px}
+/* final */
+.final{margin-top:80px;background:radial-gradient(80% 90% at 85% 100%,#1E5A45 0%,rgba(30,90,69,0) 60%),var(--ink);color:#fff;position:relative;overflow:hidden}
+.final .wrap{display:grid;align-items:end}
+.final .copy{padding:52px 0 0;text-align:center;position:relative;z-index:2}
+.final h2{color:#fff}.final h2 em{color:var(--lime);background:none}
+.final .btn{background:#fff;color:var(--ink)}
+.final img.icon{width:68px;height:68px;border-radius:18px;margin:0 auto 12px}
+.final .man{width:300px;margin:26px auto 0;-webkit-mask-image:linear-gradient(#000 60%,transparent 97%);mask-image:linear-gradient(#000 60%,transparent 97%)}
+footer{font-size:12px;color:var(--mute);text-align:center;padding:20px}
+footer a{margin:0 8px}
+/* small phones */
+@media(max-width:370px){.stage .w{left:-20px}.stage .m{right:-26px}}
+/* desktop */
+@media(min-width:900px){
+ .hero{padding-top:80px}
+ .stage .m{z-index:3}
+ .hero .wrap{grid-template-columns:1fr 1.05fr;align-items:end;gap:20px}
+ .hero-copy{padding-bottom:120px}
+ h1{font-size:46px}h2{font-size:32px}
+ .stage{height:720px;margin:0}
+ .stage .p{height:690px}.stage .m{height:710px;right:-20px}.stage .w{left:-10px}
+ .phone{width:280px;height:600px;bottom:-60px}
+ .scr{font-size:11px}
+ .chipbar{bottom:70px}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+ .why{grid-template-columns:.9fr 1.1fr}
+ .crowd{margin:0 -20px 0 0}
+ .cards{grid-template-columns:1fr}
+ .inwrap{padding-top:210px}.inwrap .peek{width:340px}
+ .dewrap .peek{width:290px;right:-10px}.dewrap{padding-top:230px}
+ .stwrap{grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+ .steps{grid-template-columns:1fr 1fr}
+ .pair{width:100%;max-width:420px;margin:0 0 -8px auto}
+ .safe{grid-template-columns:1fr 1fr}
+ .foryou .think{width:320px;margin:0;justify-self:center}
+ .final .wrap{grid-template-columns:1.2fr .8fr}
+ .final .copy{text-align:left;padding:72px 0 72px}
+ .final img.icon{margin:0 0 12px}
+ .final .man{width:380px;margin:40px 0 0}
+}
+</style></head><body>
+<div class="top"><div class="wrap"><a class="logo" href="/"><img src="img/icon.png" alt="">ヒューマンコスト</a><small>by FLANGT</small></div></div>
+
+<header class="hero"><div class="wrap">
+ <div class="hero-copy">
+  <span class="pill">人との時間の日記アプリ</span>
+  <h1>その記録、<br><em>ただの記録</em>で<br>終わらせない。</h1>
+  <p class="lead">「記憶」はあいまい。「記録」は正直。<br>人との時間が、自分にどんな影響を与えているか。記録して、価値ある気づきに変えます。</p>
+  <div class="cta"><a class="btn" href="https://apps.apple.com/jp/app/id6812669561"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>App Storeで見る</a><small>iPhone用アプリ</small></div>
+ </div>
+ <div class="stage" aria-label="ヒューマンマトリクスの記録画面">
+  <img class="p w fb" src="img/woman-full.webp" alt="">
+  <div class="phone"><div class="scr"><span class="bar">9:41</span>
+   <div class="done">✓ 記録しました　ケンジ（友人）・1時間30分<small>駅前のカフェで、転職の相談に乗ってもらった</small></div>
+   <div class="qq">「この人と過ごして、何を収穫し、何を失ったか」</div>
+   <div class="pm"><div class="a">ストレスだが<br>収穫はあり</div><div class="b">楽しくて<br>収穫もあり<br><span>会話</span> <span>安心</span></div><div class="c">ストレスで<br>損失もあり</div><div class="d">楽しいけど<br>損失もあり<br><span>気力</span></div></div>
+   <div class="sl">収支<i></i><b>+40</b></div>
+  </div></div>
+  <img class="p m fb" src="img/man-full.webp" alt="">
+  <div class="chipbar"><b>チップ</b><span>時間</span><span class="on">発見</span><span>お金</span></div>
+ </div>
+</div></header>
+
+<main class="wrap">
+<section class="two why">
+ <div><div class="kick">WHY</div>
+ <h2>楽しい＝得、<br>しんどい＝損、じゃない。</h2>
+ <p>楽しかった時間が、いつもプラスとは限りません。しんどかった時間に、大切な収穫があることもあります。ヒューマンコストは、その「本当の損得」を、感覚ではなく記録で見えるようにします。</p>
+ <p class="big-quote"><span>会うと元気が出る人。</span><span>会うと、<i>なぜか疲れる人</i>。</span><span>その理由を、<b>記録で</b>。</span></p></div>
+ <div class="crowd"><img class="fx" src="img/group.webp" alt="家族、友人、職場の人など、さまざまな人たち" width="1200" height="789" loading="lazy"></div>
+</section>
+
+<section class="two">
+ <div><div class="kick">HUMAN MATRIX ／ 独自開発</div>
+ <h2>ヒューマン<em>マトリクス</em></h2>
+ <p>記録のあとに、その時間で得たもの・失ったもの（時間・お金・気力・発見・安心など）を、チップで2×2のマトリクスに置くだけ。楽しかったか、しんどかったかだけでは見えなかった、人との時間の“本質”が残ります。</p>
+ <a class="link" href="https://note.com/flangt_k/n/n9012e79b206b" rel="noopener noreferrer">考案の背景をnoteで読む →</a></div>
+ <div class="mxwrap">
+  <img class="peek" src="img/woman-smile.webp" alt="" width="600" height="566" loading="lazy">
+  <div class="mx">
+   <div class="mx-grid">
+    <div class="q q1"><b>ストレスだが<br>収穫はあり</b><small>しんどいけど、得たものがある</small><div class="chips"><span class="chip">発見</span></div></div>
+    <div class="q q2"><b>楽しくて<br>収穫もあり</b><small>楽しくて、得たものもある</small><div class="chips"><span class="chip">会話</span><span class="chip">安心</span></div></div>
+    <div class="q q3"><b>ストレスで<br>損失もあり</b><small>しんどくて、失ったものもある</small></div>
+    <div class="q q4"><b>楽しいけど<br>損失もあり</b><small>楽しいけど、失ったものもある</small><div class="chips"><span class="chip">お金</span><span class="chip">気力</span></div></div>
+   </div>
+   <div class="axis"><span>← ストレス</span><span>↑収穫 ／ ↓損失</span><span>楽しい →</span></div>
+   <p class="mx-cap">縦が「収穫と損失」、横が「ストレスと楽しさ」。チップを置いた場所が、その時間の中身です。</p>
+  </div>
+ </div>
+</section>
+
+<section class="two">
+ <div><div class="kick">INSIGHT</div>
+ <h2>考察いらず。<br><em>気づき</em>は自動で。</h2>
+ <p>自分で振り返らなくても、記録からアプリが傾向を見つけて、短い文で教えてくれます。数字だけでは見えない、自分への影響の構造が見えてきます。</p></div>
+ <div class="inwrap">
+  <img class="peek" src="img/man-thumb.webp" alt="" width="800" height="838" loading="lazy">
+  <div class="cards">
+   <div class="ic"><div class="who">上司<span class="tag">職場</span><span class="num minus">−210</span></div><div class="t">✦ しんどい日の傾向</div><div class="s">しんどくても、<span class="plus">新しい発見がある</span>ことが多い</div></div>
+   <div class="ic"><div class="who">ミカ<span class="tag">友人</span><span class="num plus">+180</span></div><div class="t">✦ 楽しい日の傾向</div><div class="s">楽しくても、<span class="minus">お金を使いすぎる</span>ことが多い</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="two">
+ <div><div class="kick">FLOW</div>
+ <h2>溜まるほど、<br><em>“流れ”</em>が見える。</h2>
+ <p>毎日の気分は、色付きカレンダーでひと目で。友人・職場・恋愛など、関係のカテゴリごとの傾向も自動で集計します。</p></div>
+ <div class="shot"><img src="img/flow.webp" alt="色付きカレンダーとカテゴリ別の集計" width="900" height="788" loading="lazy"></div>
+</section>
+
+<section class="two">
+ <div><div class="kick">DECISION</div>
+ <h2>距離を置くか、<br>もっと会うか。</h2>
+ <p>人ごとの収支の推移と気づきから、今の自分の時間・お金・気力を、どこに使うかを決められます。記録があるから、自分を活かせる選択ができます。</p></div>
+ <div class="dewrap">
+  <img class="peek" src="img/biz-pair.webp" alt="" width="700" height="1113" loading="lazy">
+  <div class="shot"><img src="img/resource.webp" alt="人ごとのメンタル収支の推移と、最近の変化" width="900" height="860" loading="lazy"></div>
+ </div>
+</section>
+
+<section>
+ <div class="stwrap">
+  <div><div class="kick">HOW TO</div>
+  <h2>記録は、<em>数タップ</em>で終わる。</h2>
+  <div class="steps">
+   <div class="st"><i>1</i><div><b>相手を選ぶ</b><small>よく会う人はワンタップで</small></div></div>
+   <div class="st"><i>2</i><div><b>時間とメモ</b><small>メモは書かなくてもOK</small></div></div>
+   <div class="st"><i>3</i><div><b>気分を動かす</b><small>つまみを左右に動かすだけ</small></div></div>
+   <div class="st"><i>4</i><div><b>チップを置く</b><small>得た・失ったをマトリクスへ</small></div></div>
+  </div></div>
+  <img class="pair fb" src="img/phone-pair.webp" alt="スマホで記録する二人" width="800" height="793" loading="lazy">
+ </div>
+</section>
+</main>
+
+<div class="band"><div class="wrap">
+<section class="two">
+ <div><div class="kick">PRIVACY</div>
+ <h2>本音を、<em>自分だけ</em>に。</h2>
+ <p>「一生この絆を大切にしたい」から「一生コイツは心の出禁」まで。データは端末の中だけに保存されます。</p>
+ <img class="safety-art fb" src="img/safety.webp" alt="スマホを手にする人たちと、鍵と盾のアイコン" width="1100" height="498" loading="lazy"></div>
+ <div class="safe">
+  <div class="sf"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><b>データは端末の中だけ</b><small>登録もログインも不要</small></div>
+  <div class="sf"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9 10v1M15 10v1M10 15c1 .7 3 .7 4 0"/></svg></div><b>Face IDでロック</b><small>本人だけが開ける</small></div>
+  <div class="sf"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10 21h4M3 3l18 18"/></svg></div><b>通知に名前は出ない</b><small>ロック画面でも安心</small></div>
+  <div class="sf"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div><b>いつでも書き出せる</b><small>バックアップを手元に</small></div>
+ </div>
+</section>
+</div></div>
+
+<main class="wrap">
+<section class="two foryou">
+ <div><div class="kick">FOR YOU</div>
+ <h2>こんな人に</h2>
+ <ul class="for">
+  <li>日記や気分の記録を付けているけれど、活かせていない</li>
+  <li>特定の人と会ったあと、なぜかどっと疲れる</li>
+  <li>人付き合いを、感覚ではなく記録で見直したい</li>
+  <li>自分の時間やお金を、大切な関係に使いたい</li>
+ </ul>
+ <p class="note">ヒューマンコストは、誰かを裁くためのアプリではありません。あなた自身が、人との時間をどう受け取っているかに気づくための記録帳です。</p></div>
+ <img class="think fl" src="img/woman-think.webp" alt="" width="700" height="1060" loading="lazy">
+</section>
+</main>
+
+<div class="final"><div class="wrap">
+ <div class="copy">
+  <img class="icon" src="img/icon.png" alt="ヒューマンコストのアイコン">
+  <h2>今日の1件から、<br><em>どんな影響</em>があるか、<br>見てみよう。</h2>
+  <a class="btn" href="https://apps.apple.com/jp/app/id6812669561">App Storeで見る</a>
+ </div>
+ <img class="man" src="img/man-thumb.webp" alt="" width="800" height="838" loading="lazy">
+</div></div>
+<footer><a href="/">FLANGT</a><br>© 2026 FLANGT</footer>
+</body></html>
