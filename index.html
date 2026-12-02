@@ -1,105 +1,249 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ヒューマンコスト</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-    }
-    body {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 48px 20px 64px;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
-      line-height: 1.9;
-      color: #2b2b2b;
-      background: #ffffff;
-    }
-    h1 {
-      font-size: 1.6rem;
-      font-weight: 800;
-      margin: 0 0 32px;
-    }
-    .lead {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin: 0 0 28px;
-    }
-    p {
-      margin: 0 0 24px;
-    }
-    .btn-wrap {
-      margin: 36px 0;
-      text-align: center;
-    }
-    .btn {
-      display: inline-block;
-      padding: 14px 28px;
-      background: #1f6feb;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 10px;
-      font-weight: 700;
-    }
-    footer {
-      margin-top: 48px;
-      font-size: 0.85rem;
-      color: #888888;
-    }
-    @media (prefers-color-scheme: dark) {
-      body { color: #e6e6e6; background: #16181c; }
-      footer { color: #999999; }
-    }
-  </style>
-</head>
-<body>
-  <h1>ヒューマンコスト</h1>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FLANGT｜ヒューマンコスト・N% をつくる個人開発者</title>
+<meta name="description" content="人との時間を記録して気づきに変える日記アプリ「ヒューマンコスト」と、日常の行動が統計で全体の何%かを比べられるアプリ「N%」。個人開発者FLANGTのiPhoneアプリ紹介ページです。">
+<link rel="canonical" href="https://flangt.github.io/">
+<meta property="og:title" content="FLANGT｜ヒューマンコスト・N% をつくる個人開発者">
+<meta property="og:description" content="人との時間を記録して気づきに変える日記アプリ「ヒューマンコスト」と、日常の行動が統計で全体の何%かを比べられるアプリ「N%」。個人開発者FLANGTのiPhoneアプリ紹介ページです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flangt.github.io/">
+<meta property="og:image" content="https://flangt.github.io/human-cost/img/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F7F5F0">
+<style>
+@font-face{font-family:"FLANGT Sub";src:url(/fonts/catch-sub.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"FLANGT Catch";src:url(/fonts/catch.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Dela Gothic One";src:url(/n-percent/fonts/dela.woff2) format("woff2");font-display:swap}
+:root{--paper:#F7F5F0;--ink:#1A1A1A;--mute:#6B665F;--line:#E4DED3;--hc:#1E8A5A;--hcbg:#E3F1E7;--hcink:#123F30;--org:#E2620B;--lime:#D9F25E;--np:#E60012;--np2:#C8000F;--deep:#8E000A;--yel:#FFD400}
+*{box-sizing:border-box}html{color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative}
+.dela{font-family:"Dela Gothic One",sans-serif;font-weight:400}
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{font-family:"Dela Gothic One",sans-serif;font-size:18px;letter-spacing:.04em;text-decoration:none}
+.top nav{display:flex;gap:16px;font-size:13px;font-weight:700}
+.top nav a{text-decoration:none;color:var(--mute)}
+.top nav a:hover{color:var(--ink)}
+/* intro */
+.intro{padding:28px 0 30px;display:grid;gap:22px}
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:.2em;color:var(--mute)}
+.intro h1{font-size:32px;line-height:1.42;margin:8px 0 10px;font-weight:900;letter-spacing:-.01em}
+.intro h1 .g{color:var(--hc)}.intro h1 .r{color:var(--np)}
+.intro p{margin:0;color:#3f3b36;font-size:15px}
+.catch{position:relative;padding:14px 8px 26px 4px;justify-self:start}
+.catch p{margin:0;font-family:"FLANGT Catch","Noto Sans JP",sans-serif;font-weight:900;color:var(--ink);position:relative;z-index:2}
+.catch .c1{font-family:"FLANGT Sub","Noto Sans JP",sans-serif;font-weight:400;font-size:28px;line-height:1.3;letter-spacing:.04em;transform:skewX(-12deg);transform-origin:left bottom;display:inline-block;padding:0 6px 4px 2px}
+.catch .c1 .g{background:linear-gradient(100deg,#0B5FF9 0%,#5A4CF6 35%,#9A3DF4 62%,#EE45D0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.6px rgba(90,60,240,.35);padding-right:.1em}
+.catch .c2{font-size:34px;line-height:1.35;margin-top:4px;transform:skewX(-8deg);transform-origin:left;letter-spacing:.02em}
+.catch .k{white-space:nowrap}
+.catch .k b{font-size:1.5em;font-weight:900;background:linear-gradient(100deg,#167A4E 0%,#22A86A 55%,#36D592 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em}
+.sw{position:absolute;pointer-events:none}
+.sw-main{left:-6px;bottom:6px;width:min(96%,420px);height:46px;z-index:1;transform:rotate(-3deg)}
+.spark{display:inline-block;width:.8em;height:.95em;vertical-align:baseline;margin:0 0 0 .02em;position:relative;top:-.58em;transform:skewX(8deg)}
+/* apps heading */
+.apps-head{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--ink);padding:14px 0 16px}
+.apps-head h2{margin:0;font-size:17px;font-weight:900}
+.apps-head span{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--mute)}
+.apps-head b{color:var(--ink)}
+.no{display:block;font-size:11px;font-weight:900;letter-spacing:.18em;opacity:.65;margin-bottom:12px}
+/* app bands */
+.apps{display:grid;gap:22px}
+.app{position:relative;overflow:hidden;border-radius:30px;display:grid;isolation:isolate}
+.app .body{position:relative;z-index:3;padding:28px 24px 8px}
+.app .head{display:flex;align-items:center;gap:12px}
+.app .head img{width:54px;height:54px;border-radius:14px}
+.app .head b{display:block;font-size:21px;line-height:1.2}
+.app .head small{font-size:12px;font-weight:800;opacity:.78}
+.app h2{font-size:28px;line-height:1.38;margin:18px 0 10px;font-weight:900}
+.app p.lead{margin:0;font-size:15px;max-width:30em}
+.ctas{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.go{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:16px;border-radius:99px;padding:12px 24px;text-decoration:none;transition:transform .15s}
+.go:after{content:"→";transition:transform .2s}
+.go:hover{transform:translateY(-2px)}.go:hover:after{transform:translateX(4px)}
+.sub{font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.app .art{position:relative;z-index:2}
+/* ---- Human Cost band ---- */
+.hc{background:radial-gradient(70% 60% at 100% 0%,#DDEFF6 0%,rgba(221,239,246,0) 60%),radial-gradient(60% 60% at 0% 100%,#F4EDDD 0%,rgba(244,237,221,0) 60%),var(--hcbg);color:var(--hcink)}
+.hc h2 em{font-style:normal;color:var(--org);background:linear-gradient(transparent 62%,var(--lime) 62%)}
+.hc .label{display:inline-flex;align-items:center;gap:6px;margin-top:16px;background:#fff;border:2px solid #36D592;box-shadow:0 0 14px rgba(54,213,146,.3);color:var(--hc);font-weight:900;font-size:12px;letter-spacing:.06em;border-radius:99px;padding:3px 12px}
+.hc .go{background:var(--hcink);color:#fff;box-shadow:0 8px 20px rgba(18,63,48,.2)}
+.hc .art{height:400px;margin-top:6px}
+.hc .pw,.hc .pm{display:none}
+.sp{display:inline}
+.mtx{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:330px;background:#fff;border-radius:22px;padding:30px 30px 30px;box-shadow:0 18px 44px rgba(18,63,48,.18);z-index:2}
+.mtx .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative}
+.mtx .q{border-radius:14px;padding:10px 10px;min-height:112px;position:relative}
+.mtx .q b{display:block;font-size:14px;line-height:1.35;color:#1d2a25}
+.mtx .q small{display:block;font-size:10.5px;color:#5b5f5d;line-height:1.4;margin-top:3px}
+.q1{background:#ECE6FB}.q2{background:#FFF4CF}.q3{background:#F1E8DA}.q4{background:#FCE4EE}
+.mtx .chip{display:inline-flex;align-items:center;margin:6px 4px 0 0;background:#fff;border:1.5px solid #9ADBBE;border-radius:99px;font-size:11px;font-weight:900;padding:1px 9px;color:var(--hcink)}
+.ax{position:absolute;font-size:11px;font-weight:900;color:#fff;background:var(--hc);border-radius:99px;padding:0 9px;white-space:nowrap;z-index:3}
+.ax.t{top:6px;left:50%;transform:translateX(-50%)}.ax.b{bottom:6px;left:50%;transform:translateX(-50%)}
+.ax.l{left:2px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;padding:8px 0;width:22px;text-align:center}
+.ax.r{right:2px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;padding:8px 0;width:22px;text-align:center}
+.drop{position:absolute;left:46px;top:124px;z-index:4;background:#FFF8F2;border:2.5px solid var(--org);box-shadow:0 0 0 5px rgba(226,98,11,.14),0 10px 22px rgba(18,63,48,.18);border-radius:99px;padding:5px 16px;font-weight:900;font-size:18px;color:var(--hcink);transform:rotate(-6deg)}
+.drop:after{content:"";position:absolute;right:-12px;bottom:-24px;width:26px;height:30px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cpath d='M8 2a2 2 0 0 1 4 0v9l1-.2a2 2 0 0 1 2.3 1.6l.1.4a2 2 0 0 1 3.2 1l.1.5a2 2 0 0 1 3 1.4L22 20c0 4-3 7-7 7h-2c-3 0-5-2-6-4l-4-7a2 2 0 0 1 3-2.4L8 15z' fill='%23fff' stroke='%23123F30' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.mcap{position:absolute;left:50%;transform:translateX(-50%);bottom:4px;width:max-content;max-width:92%;font-size:12px;font-weight:800;color:var(--hcink);background:rgba(255,255,255,.8);border-radius:99px;padding:3px 14px;z-index:4}
+.hc .pw{position:absolute;left:-14px;bottom:0;height:330px;width:auto;max-width:none;z-index:1;-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}
+.hc .pm{position:absolute;right:-18px;bottom:0;height:340px;width:auto;max-width:none;z-index:1;-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}
+/* ---- N% band ---- */
+.np{background:linear-gradient(160deg,#F2312A,var(--np) 50%,var(--np2));color:#fff}
+.np:before{content:"%";position:absolute;right:-90px;top:-70px;font-family:"Dela Gothic One",sans-serif;font-size:520px;line-height:1;color:rgba(0,0,0,.09);z-index:1}
+.np h2{font-size:34px;line-height:1.3;text-shadow:0 4px 0 var(--deep)}
+.np h2 .y{color:var(--yel);font-size:1.35em;display:inline-block;transform:rotate(-2deg)}
+.np .label{display:inline-block;margin-top:16px;background:var(--yel);color:var(--ink);font-weight:900;font-size:12px;letter-spacing:.06em;border-radius:99px;padding:3px 12px}
+.np .go{background:#fff;color:var(--np);box-shadow:0 5px 0 var(--deep)}
+.np .art{padding:10px 20px 26px}
+.genres{display:grid;gap:10px}
+.gen{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:10px 12px 12px}
+.gen h3{margin:0 0 6px;font-size:13px;font-weight:900;letter-spacing:.06em;color:var(--yel);display:flex;align-items:center;gap:6px}
+.gen h3:before{content:"";width:12px;height:4px;background:var(--yel);transform:skewX(-20deg)}
+.gen div{display:flex;flex-wrap:wrap;gap:6px}
+.gen span{background:#fff;color:var(--ink);font-weight:900;font-size:14px;border-radius:99px;padding:3px 12px;box-shadow:0 3px 0 rgba(142,0,10,.55)}
+.gen span.hot{background:var(--yel)}
+.more{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:900}
+.more b{font-size:15px}.more b i{font-style:normal;color:var(--yel);font-size:1.4em}
+.more small{font-size:12px;opacity:.85;font-weight:700}
+.cloud{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cloud span{background:#fff;color:var(--ink);font-weight:900;font-size:14px;border-radius:99px;padding:4px 13px;box-shadow:0 3px 0 rgba(142,0,10,.55);line-height:1.5}
+.cloud .l{font-size:17px;padding:5px 16px}
+.cloud .xl{font-size:22px;padding:6px 20px}
+.cloud .hot{background:var(--yel)}
+.cloud .etc{background:transparent;color:#fff;box-shadow:none;border:1.5px dashed rgba(255,255,255,.6)}
+.gstrip{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.25);align-items:center}
+.gstrip b{font-size:13px;color:var(--yel);margin-right:4px}
+.gstrip span{font-size:12px;font-weight:800;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:1px 10px}
+/* data */
+.data{padding:52px 0 10px}
+.data h3{font-size:19px;margin:0 0 4px;font-weight:900}
+.data p{margin:0 0 12px;font-size:13px;color:var(--mute)}
+.links{display:grid;gap:10px}
+.dl{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;transition:border-color .15s,transform .15s}
+.dl:hover{border-color:var(--np);transform:translateY(-2px)}
+.dl i{flex:none;width:42px;height:42px;border-radius:12px;background:#FCEDEC;color:var(--np);display:grid;place-items:center}
+.dl b{display:block;font-size:15px}.dl small{color:var(--mute);font-size:12px}
+.dl:after{content:"→";margin-left:auto;color:var(--np);font-weight:900}
+/* about */
+.about{margin-top:50px;border-top:2px solid var(--ink);padding:22px 0 8px;display:grid;gap:8px}
+.about h3{margin:0;font-size:15px;font-weight:900}
+.about p{margin:0;font-size:14px;color:#3f3b36}
+.sns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.sns a{font-size:13px;font-weight:800;text-decoration:none;border:1.5px solid var(--ink);border-radius:99px;padding:4px 14px}
+.sns a:hover{background:var(--ink);color:#fff}
+footer{font-size:12px;color:var(--mute);padding:26px 0 30px;display:grid;gap:10px}
+footer .grp{display:flex;flex-wrap:wrap;gap:4px 14px}
+footer .grp b{color:var(--ink);font-weight:800;margin-right:2px}
+@media(min-width:900px){
+ .intro{grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;padding:50px 0 40px}
+ .intro h1{font-size:44px}
+ .catch{justify-self:end;padding:20px 30px 34px 10px}
+  .catch .c1{font-size:36px}
+ .catch .c2{font-size:46px}
+ .sw-main{height:58px;bottom:10px}
 
-  <p class="lead">人との時間の中身を記録する日記</p>
+ .app{grid-template-columns:1fr 1fr;align-items:center;min-height:540px}
+ .app .body{padding:46px 10px 46px 48px}
+ .app h2{font-size:36px}
+ .np h2{font-size:40px}
+ .hc .art{height:540px;margin:0}
+ .hc .pw,.hc .pm{display:block}
+ .sp{display:none}
+ .mtx{width:380px;top:50%;transform:translate(-50%,-52%)}
+ .mtx .q{min-height:132px}.mtx .q b{font-size:16px}
+ .drop{top:118px;left:60px}
+ .hc .pw{height:400px;left:-10px}.hc .pm{height:420px;right:-10px}
+ .np .art{padding:46px 48px 46px 10px}
+ .links{grid-template-columns:1fr 1fr}
+ .about{grid-template-columns:.4fr 1fr;align-items:start}
+}
+@media(max-width:380px){.mtx{width:300px;padding:28px 26px}.drop{right:-14px}}
+</style></head><body>
+<div class="wrap">
+<header class="top"><a class="brand" href="/">FLANGT</a><nav><a href="/human-cost/">ヒューマンコスト</a><a href="/n-percent/">N%</a></nav></header>
 
-  <p>
-    「楽しかった」「しんどかった」。それだけなら、記録しなくても分かっています。<br>
-    でも、楽しい時間がいつも自分のためになっているとは限らないし、しんどい時間が何も残さないとも限りません。
-  </p>
+<section class="intro">
+ <div>
+  <div class="eyebrow">APPS BY FLANGT</div>
+  <h1>人との時間を、<span class="g">記録</span>で。<br>自分の位置を、<span class="r">統計</span>で。</h1>
+  <p>個人で、iPhoneアプリを作っています。</p>
+ </div>
+ <div class="catch" aria-label="あなたの役に立つ、ここにしかない「体験」をぜひ">
 
-  <p>
-    ヒューマンコストは、人と過ごした時間を「その場の気分」と「自分への影響」の2つの軸で記録するアプリです。<br>
-    新機能「ヒューマンマトリクス」では、お金・時間・会話・発見などのチップを、4つのエリアに置くだけ。<br>
-    記録が溜まると、相手ごとの傾向が自動で一文の気づきになります。
-  </p>
+  <p class="c1"><span class="g">あなたの役に立つ</span></p>
+  <p class="c2">ここにしかない<br><span class="k">「<b>体験</b>」をぜひ<svg class="spark" viewBox="15 1 24 28" aria-hidden="true"><g stroke="#E2620B" stroke-width="4" stroke-linecap="round"><path d="M20 4v8"/><path d="M33 12l-6 5"/><path d="M36 26h-8"/></g></svg></span></p>
+  <svg class="sw sw-main" viewBox="0 0 420 70" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#36D592"/><stop offset=".55" stop-color="#D9F25E"/><stop offset="1" stop-color="#FFD400"/></linearGradient><linearGradient id="gB" x1="0" x2="1"><stop offset="0" stop-color="#36D592" stop-opacity=".9"/><stop offset=".6" stop-color="#D9F25E"/><stop offset="1" stop-color="#FFD400" stop-opacity=".2"/></linearGradient></defs><path d="M6 44C90 22 220 14 414 26C300 30 170 40 40 62C26 64 14 56 6 44Z" fill="url(#gB)"/></svg>
 
-  <p>記録を続けると、たとえばこんなことが見えてきます。</p>
+ </div>
+</section>
 
-  <p>
-    しんどくても、新しい発見があることが多い相手。<br>
-    楽しくても、お金を使いすぎることが多い相手。<br>
-    気分のわりに、時間ばかり出ていっている付き合い。
-  </p>
-
-  <p>
-    ヒューマンマトリクスは、開発者 FLANGT が考案した記録の仕組みです。<br>
-    考え方と作った理由は、noteで紹介しています。<br>
-    → <a href="https://note.com/flangt_k/n/n9012e79b206b" target="_blank" rel="noopener">https://note.com/flangt_k/n/n9012e79b206b</a>
-  </p>
-
-  <div class="btn-wrap">
-    <a class="btn" href="https://apps.apple.com/jp/app/ヒューマンコスト/id6812669561">App Storeでヒューマンコストを見る</a>
+<div class="apps-head"><h2>アプリ</h2><span>APPS ・ <b>2</b></span></div>
+<!-- アプリを増やすときは、下の <section class="app ..."> を1つ複製して中身を差し替え、上の数と、ヘッダーのナビにリンクを1つ足す -->
+<div class="apps">
+ <section class="app hc">
+  <div class="body">
+   <span class="no">APP 01</span>
+   <div class="head"><img src="/human-cost/img/icon.png" alt="" width="256" height="256"><div><b>ヒューマンコスト</b><small>人との時間の日記アプリ</small></div></div>
+   <span class="label">独自開発 ヒューマンマトリクス</span>
+   <h2>楽しい＝得、<br>しんどい＝損、<br class="sp"><em>じゃない。</em></h2>
+   <p class="lead">会ったあとに、得たもの・失ったものをチップで置くだけ。「収穫と損失」×「ストレスと楽しさ」の2×2で、その人との時間の本当の中身が見えてきます。</p>
+   <div class="ctas"><a class="go" href="/human-cost/">ヒューマンコストを見る</a><a class="sub" href="https://apps.apple.com/jp/app/id6812669561">App Storeで見る</a></div>
   </div>
+  <div class="art" aria-label="ヒューマンマトリクスの図">
+   <img class="pw" src="/human-cost/img/woman-full.webp" alt="" width="307" height="1459">
+   <div class="mtx">
+    <span class="ax t">↑ 収穫</span><span class="ax b">↓ 損失</span><span class="ax l">ストレス</span><span class="ax r">楽しい</span>
+    <div class="grid">
+     <div class="q q1"><b>ストレスだが<br>収穫はあり</b><small>しんどいけど、得たものがある</small></div>
+     <div class="q q2"><b>楽しくて<br>収穫もあり</b><small>楽しくて、得たものもある</small><span class="chip">会話</span><span class="chip">安心</span></div>
+     <div class="q q3"><b>ストレスで<br>損失もあり</b><small>しんどくて、失ったものもある</small></div>
+     <div class="q q4"><b>楽しいけど<br>損失もあり</b><small>楽しいけど、失ったものもある</small><span class="chip">お金</span><span class="chip">気力</span></div>
+    </div>
+    <span class="drop">発見</span>
+   </div>
+   <img class="pm" src="/human-cost/img/man-full.webp" alt="" width="415" height="1484">
+  </div>
+ </section>
 
-  <p>
-    アプリは、人を良い・悪いと判定しません。<br>
-    何を収穫とし、何を損失とするかを決めるのは、あなた自身です。<br>
-    アカウント登録はいりません。
-  </p>
+ <section class="app np">
+  <div class="body">
+   <span class="no">APP 02</span>
+   <div class="head"><img src="/n-percent/img/icon.png" alt="" width="256" height="256"><div><b class="dela">N%</b><small>統計でわかる、あなたの位置</small></div></div>
+   <span class="label">選ぶだけ・登録なし</span>
+   <h2 class="dela">1.2億人の中で、<br>あなたは<span class="y">何%？</span></h2>
+   <p class="lead">選択肢を選ぶだけで、「上位○%」と「100人なら何番目か」がすぐわかる。公的な統計をもとに、あなたの日常を同年代と比べます。</p>
+   <div class="ctas"><a class="go" href="/n-percent/">N%を見る</a><a class="sub" href="https://apps.apple.com/jp/app/id6834828485">App Storeで見る</a></div>
+  </div>
+  <div class="art">
+   <div class="cloud">
+    <span class="hot xl">年収</span><span class="hot xl">身長</span><span class="l">睡眠時間</span><span class="hot l">筋トレ</span><span>体重</span><span class="l">カラオケ</span><span>握力</span><span class="l">海外旅行</span><span>Instagram</span><span>ゲーム</span><span>マンガ</span><span class="l">読書</span><span>家で映画</span><span>映画館</span><span>登山・ハイキング</span><span>料理・お菓子作り</span><span>運転免許</span><span>ボランティア</span><span>立ち幅とび</span><span>ガーデニング</span><span>音楽を聴く</span><span>遊園地・水族館</span><span class="etc">…ほか多数</span>
+   </div>
+   <div class="gstrip"><b>9つのジャンル</b><span>お金・仕事</span><span>からだ・体力</span><span>趣味・娯楽</span><span>SNS</span><span>スポーツ</span><span>旅行・行楽</span><span>学習・自己啓発</span><span>暮らし</span><span>ボランティア</span></div>
+   <div class="more"><b><i>100以上</i>の項目から、選んで答えるだけ。</b><small>思いもよらない項目で、あなたが「レア」かも。</small></div>
+  </div>
+ </section>
+</div>
 
-  <p>
-    もうひとつ、全国の統計で「自分は全体の何%くらいか」を調べるアプリ『N%』も作っています。<br>
-    → <a href="/grip-strength/">握力の平均は？年代別・男女別の早見表と上位何%かの目安</a><br>
-    → <a href="/height/">身長の平均は？年代別・男女別の早見表</a>
-  </p>
+<section class="data">
+ <h3>データで見る</h3>
+ <p>N%で使っている統計の一部を、ページで見られます。アプリを入れる前に、まずここで試せます。</p>
+ <div class="links">
+  <a class="dl" href="/height/"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg></i><div><b>身長の平均と、あなたの位置</b><small>年代別・男女別の早見表と計算ツール</small></div></a>
+  <a class="dl" href="/grip-strength/"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M7 8v8M17 8v8M3 10v4M21 10v4"/></svg></i><div><b>握力の平均と、あなたの位置</b><small>年代別・男女別の早見表と計算ツール</small></div></a>
+ </div>
+</section>
 
-  <footer>© 2026 FLANGT</footer>
-</body>
-</html>
+<section class="about">
+ <h3>FLANGTについて</h3>
+ <div><p>日常の「なんとなく」を、記録や数字で見えるようにするアプリを作っています。</p>
+ <div class="sns"><a href="https://x.com/flangt_k" rel="noopener noreferrer">X</a><a href="https://note.com/flangt_k" rel="noopener noreferrer">note</a></div></div>
+</section>
+
+<footer>
+ <div class="grp"><b>ヒューマンコスト</b><a href="/humancost-legal/support.html">サポート</a><a href="/humancost-legal/terms.html">利用規約</a><a href="/humancost-legal/privacy-policy.html">プライバシーポリシー</a></div>
+ <div class="grp"><b>N%</b><a href="/npercent/support.html">サポート</a><a href="/npercent/terms.html">利用規約</a><a href="/npercent/privacy-policy.html">プライバシーポリシー</a></div>
+ <div>© 2026 FLANGT</div>
+</footer>
+</div>
+</body></html>
