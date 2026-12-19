@@ -68,6 +68,7 @@
     .hero h1 { flex: 1 1 auto; margin: 0; min-width: 0; }
     .illus { flex: none; width: 180px; }
     .illus svg { display: block; width: 100%; height: auto; }
+    .updated { font-size: 12px; color: var(--sub); margin: 0 0 8px; }
     .lead { font-size: 16px; margin: 0 0 32px; }
     mark { background: linear-gradient(transparent 62%, rgba(232, 32, 42, 0.22) 62%); color: inherit; font-weight: 700; padding: 0 1px; }
 
@@ -164,6 +165,71 @@
       .illus { width: 40%; }
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://flangt.github.io/grip-strength/#webpage",
+      "url": "https://flangt.github.io/grip-strength/",
+      "name": "握力の平均は？年代別・男女別の早見表と、上位何%かの目安｜N%",
+      "description": "握力の平均を年代別・男女別の早見表で紹介。性別・年齢・握力を入れると、同年代の中で上位何%かの目安がわかる計算ツール付き。スポーツ庁「令和7年度体力・運動能力調査」をもとにした推定です。",
+      "inLanguage": "ja",
+      "dateModified": "2026-12-19"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://flangt.github.io/grip-strength/#faq",
+      "isPartOf": {
+        "@id": "https://flangt.github.io/grip-strength/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "握力80kgは上位何%？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "30代男性の場合、握力80kgは上位0.1%未満の推定です（30〜34歳・35〜39歳のどちらの区分でも同じ）。平均は30〜34歳で45.80kg、35〜39歳で45.73kgなので、80kgは平均から大きく離れた値です。20〜79歳なら、男女どの年齢の区分で計算しても0.1%未満になります。正規分布を仮定した推定のため、実際の割合とはずれる場合があります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "握力の単位は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "握力の単位はkgです。たとえば30〜34歳の男性の平均は45.80kgです。スポーツ庁「令和7年度体力・運動能力調査」の表がkgで示されているため、このページの表と計算ツールもkgにそろえています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "7歳や77歳の握力の平均は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "7歳の平均は男性10.52kg・女性9.98kg、77歳が入る75〜79歳の平均は男性35.68kg・女性22.61kgです。6〜19歳は1歳ごと、20〜79歳は5歳ごとの区分です。20歳以上は、自分の年齢が入る区分の行を見てください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "握力の偏差値の求め方は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "握力の偏差値は「50＋10×（自分の握力−平均）÷標準偏差」で求めます。30〜34歳の男性で47kgなら、50＋10×（47−45.80）÷7.45で、約51.6です。平均と標準偏差は、自分の性別と年齢の区分のものを使います。平均ちょうどなら偏差値は50です。この例の47kgは、割合でいうと上位44%の推定です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "男性の握力35kgはどのくらい？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "35〜39歳の男性の場合は上位92%、75〜79歳の男性の場合は上位55%の推定です。平均は35〜39歳が45.73kg、75〜79歳が35.68kgで、同じ35kgでも年齢によって位置が変わります。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -196,6 +262,7 @@
         </svg>
       </div>
     </div>
+    <p class="updated">最終更新日：<time datetime="2026-12-19">2026年12月19日</time></p>
     <p class="lead">握力の平均がいちばん高いのは、男性が30〜34歳で<mark>45.80kg</mark>、女性が40〜44歳で<mark>28.06kg</mark>です。たとえば30〜34歳の男性で47kgなら、同じ区分の中で<mark>上位約44%</mark>です。</p>
 
     <figure>
@@ -298,7 +365,7 @@
 
     <section class="ch" id="table">
       <span class="no">03</span>
-      <h2>握力の平均：年代別・男女別の早見表</h2>
+      <h2>握力の平均と標準偏差：年代別・男女別の一覧</h2>
       <p>20〜79歳の握力の平均は、男性で約35.7〜45.8kg、女性で約22.6〜28.1kgで、いちばん高い区分の後は、年齢とともにゆるやかに下がります。20〜79歳は5歳刻みの表です。単位はkg。標準偏差は、人によるばらつきの大きさを表す数字です（小さいほど、みんな平均の近くに集まっています）。赤字は、表ごとに男女それぞれで平均がいちばん高い区分です。</p>
 <div class="tw"><table><thead>
 <tr class="grp"><th scope="col" rowspan="2">年齢</th><th scope="colgroup" colspan="2">男性</th><th scope="colgroup" colspan="2">女性</th></tr>
@@ -343,11 +410,11 @@
 
     <section class="ch" id="quick">
       <span class="no">04</span>
-      <h2>握力別・上位何%の早見表</h2>
+      <h2>握力ごとの割合：上位何%の早見表</h2>
       <p>各年代の後半5歳の区分（20代は25〜29歳、30代は35〜39歳……70代は75〜79歳）の平均と標準偏差から計算した、上位の割合の目安です。握力はkgです。数字が大きいほど、同じ年代・性別の中での順位は下のほうです（上位99%は、下から1%あたり）。</p>
       <h3>男性（上位何%）</h3>
       <p class="scrollhint">表は横にスクロールできます →</p>
-<div class="tw"><table><thead><tr><th scope="col">握力</th><th scope="col">20代</th><th scope="col">30代</th><th scope="col">40代</th><th scope="col">50代</th><th scope="col">60代</th><th scope="col">70代</th></tr></thead><tbody>
+<div class="tw"><table><thead><tr><th scope="col">握力</th><th scope="col">25〜29歳</th><th scope="col">35〜39歳</th><th scope="col">45〜49歳</th><th scope="col">55〜59歳</th><th scope="col">65〜69歳</th><th scope="col">75〜79歳</th></tr></thead><tbody>
 <tr><th scope="row">20kg</th><td style="background:rgba(232,32,42,0.18)">ほぼ100%</td><td style="background:rgba(232,32,42,0.18)">ほぼ100%</td><td style="background:rgba(232,32,42,0.18)">ほぼ100%</td><td style="background:rgba(232,32,42,0.18)">ほぼ100%</td><td style="background:rgba(232,32,42,0.18)">ほぼ100%</td><td style="background:rgba(232,32,42,0.18)">ほぼ100%</td></tr>
 <tr><th scope="row">25kg</th><td style="background:rgba(232,32,42,0.18)">ほぼ100%</td><td style="background:rgba(232,32,42,0.18)">ほぼ100%</td><td style="background:rgba(232,32,42,0.18)">ほぼ100%</td><td style="background:rgba(232,32,42,0.18)">ほぼ100%</td><td style="background:rgba(232,32,42,0.1781)">99%</td><td style="background:rgba(232,32,42,0.1732)">96%</td></tr>
 <tr><th scope="row">30kg</th><td style="background:rgba(232,32,42,0.1762)">98%</td><td style="background:rgba(232,32,42,0.1768)">98%</td><td style="background:rgba(232,32,42,0.1771)">98%</td><td style="background:rgba(232,32,42,0.176)">98%</td><td style="background:rgba(232,32,42,0.1683)">94%</td><td style="background:rgba(232,32,42,0.1491)">83%</td></tr>
@@ -359,7 +426,7 @@
 </tbody></table></div>
       <h3>女性（上位何%）</h3>
       <p class="scrollhint">表は横にスクロールできます →</p>
-<div class="tw"><table><thead><tr><th scope="col">握力</th><th scope="col">20代</th><th scope="col">30代</th><th scope="col">40代</th><th scope="col">50代</th><th scope="col">60代</th><th scope="col">70代</th></tr></thead><tbody>
+<div class="tw"><table><thead><tr><th scope="col">握力</th><th scope="col">25〜29歳</th><th scope="col">35〜39歳</th><th scope="col">45〜49歳</th><th scope="col">55〜59歳</th><th scope="col">65〜69歳</th><th scope="col">75〜79歳</th></tr></thead><tbody>
 <tr><th scope="row">15kg</th><td style="background:rgba(232,32,42,0.18)">ほぼ100%</td><td style="background:rgba(232,32,42,0.18)">ほぼ100%</td><td style="background:rgba(232,32,42,0.18)">ほぼ100%</td><td style="background:rgba(232,32,42,0.18)">ほぼ100%</td><td style="background:rgba(232,32,42,0.179)">99%</td><td style="background:rgba(232,32,42,0.1743)">97%</td></tr>
 <tr><th scope="row">20kg</th><td style="background:rgba(232,32,42,0.1687)">94%</td><td style="background:rgba(232,32,42,0.1714)">95%</td><td style="background:rgba(232,32,42,0.1709)">95%</td><td style="background:rgba(232,32,42,0.1686)">94%</td><td style="background:rgba(232,32,42,0.1616)">90%</td><td style="background:rgba(232,32,42,0.1329)">74%</td></tr>
 <tr><th scope="row">25kg</th><td style="background:rgba(232,32,42,0.1235)">69%</td><td style="background:rgba(232,32,42,0.1304)">72%</td><td style="background:rgba(232,32,42,0.1287)">72%</td><td style="background:rgba(232,32,42,0.1169)">65%</td><td style="background:rgba(232,32,42,0.0902)">50%</td><td style="background:rgba(232,32,42,0.0503)">28%</td></tr>
@@ -367,6 +434,26 @@
 <tr><th scope="row">35kg</th><td style="background:rgba(232,32,42,0.0096)">5.3%</td><td style="background:rgba(232,32,42,0.0111)">6.2%</td><td style="background:rgba(232,32,42,0.0103)">5.7%</td><td style="background:rgba(232,32,42,0.0051)">2.8%</td><td style="background:rgba(232,32,42,0.001)">0.6%</td><td style="background:rgba(232,32,42,0.0002)">0.1%</td></tr>
 <tr><th scope="row">40kg</th><td style="background:rgba(232,32,42,0.0007)">0.4%</td><td style="background:rgba(232,32,42,0.0008)">0.5%</td><td style="background:rgba(232,32,42,0.0007)">0.4%</td><td style="background:rgba(232,32,42,0.0002)">0.1%</td><td>0.1%未満</td><td>0.1%未満</td></tr>
 </tbody></table></div>
+    </section>
+
+    <section class="ch" id="faq">
+      <span class="no">05</span>
+      <h2>握力についてのよくある質問</h2>
+      <h3>握力80kgは上位何%？</h3>
+      <p>30代男性の場合、握力80kgは上位0.1%未満の推定です（30〜34歳・35〜39歳のどちらの区分でも同じ）。</p>
+      <p class="note">平均は30〜34歳で45.80kg、35〜39歳で45.73kgなので、80kgは平均から大きく離れた値です。20〜79歳なら、男女どの年齢の区分で計算しても0.1%未満になります。正規分布を仮定した推定のため、実際の割合とはずれる場合があります。</p>
+      <h3>握力の単位は？</h3>
+      <p>握力の単位はkgです。たとえば30〜34歳の男性の平均は45.80kgです。</p>
+      <p class="note">スポーツ庁「令和7年度体力・運動能力調査」の表がkgで示されているため、このページの表と計算ツールもkgにそろえています。</p>
+      <h3>7歳や77歳の握力の平均は？</h3>
+      <p>7歳の平均は男性10.52kg・女性9.98kg、77歳が入る75〜79歳の平均は男性35.68kg・女性22.61kgです。</p>
+      <p class="note">6〜19歳は1歳ごと、20〜79歳は5歳ごとの区分です。20歳以上は、自分の年齢が入る区分の行を見てください。</p>
+      <h3>握力の偏差値の求め方は？</h3>
+      <p>握力の偏差値は「50＋10×（自分の握力−平均）÷標準偏差」で求めます。30〜34歳の男性で47kgなら、50＋10×（47−45.80）÷7.45で、約51.6です。</p>
+      <p class="note">平均と標準偏差は、自分の性別と年齢の区分のものを使います。平均ちょうどなら偏差値は50です。この例の47kgは、割合でいうと上位44%の推定です。</p>
+      <h3>男性の握力35kgはどのくらい？</h3>
+      <p>35〜39歳の男性の場合は上位92%、75〜79歳の男性の場合は上位55%の推定です。</p>
+      <p class="note">平均は35〜39歳が45.73kg、75〜79歳が35.68kgで、同じ35kgでも年齢によって位置が変わります。</p>
     </section>
 
     <section class="ch" id="caution">

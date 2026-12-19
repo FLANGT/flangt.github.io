@@ -68,6 +68,7 @@
     .hero h1 { flex: 1 1 auto; margin: 0; min-width: 0; }
     .illus { flex: none; width: 180px; }
     .illus svg { display: block; width: 100%; height: auto; }
+    .updated { font-size: 12px; color: var(--sub); margin: 0 0 8px; }
     .lead { font-size: 16px; margin: 0 0 32px; }
     mark { background: linear-gradient(transparent 62%, rgba(232, 32, 42, 0.22) 62%); color: inherit; font-weight: 700; padding: 0 1px; }
 
@@ -164,6 +165,71 @@
       .illus { width: 40%; }
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://flangt.github.io/height/#webpage",
+      "url": "https://flangt.github.io/height/",
+      "name": "身長の平均は？年代別・男女別の早見表と、高い方から何%かの目安｜N%",
+      "description": "身長の平均を年代別・男女別の早見表で紹介。性別・年齢・身長を入れると、同じ年代・性別の中で高い方から何%かの目安がわかる計算ツール付き。厚生労働省「令和6年国民健康・栄養調査」をもとにした推定です。",
+      "inLanguage": "ja",
+      "dateModified": "2026-12-19"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://flangt.github.io/height/#faq",
+      "isPartOf": {
+        "@id": "https://flangt.github.io/height/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "身長の中央値は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "身長の中央値は、このページのもとにした調査の表では公表されていません。分布が左右対称に近ければ、中央値は平均（20歳以上の男性168.4cm、女性154.9cm）に近い値になります。表にあるのは平均値と標準偏差です。中央値は、背の順に並べたときにちょうど真ん中に来る人の身長のことです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "身長の分布はどうなっている？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "20〜29歳の男性の場合、平均171.4cmを中心に、約68%の人が165.9〜176.9cmに入る推定です。20〜29歳の女性では、同じ割合の人が153.0〜163.0cmに入ります。平均から標準偏差（男性5.5cm、女性5.0cm）1つ分の範囲を、左右対称の山の形（正規分布）と仮定して計算しました。実際の分布とは、ずれる場合があります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "18歳の平均身長は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "18歳の平均身長は、男性170.1cm、女性155.5cmです。前後の年齢は、17歳が男性169.7cm・女性158.3cm、19歳が男性169.1cm・女性158.9cmです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "身長が高い方から何%かの目安は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "20〜29歳の男性の場合、175cmで高い方から26%、180cmで5.9%の推定です。20〜29歳の女性の場合は、160cmで34%、165cmで8.1%です。同じ身長でも年代で変わり、175cmの男性は80歳以上の中では高い方から0.3%です。ほかの身長は、早見表か計算ツールで確かめられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "男女の身長差はどのくらい？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "20歳以上の平均では、男性が女性より13.5cm高く、男性168.4cm、女性154.9cmです。20歳以上の年代別に見ると、差は12.9〜14.0cmです。10歳と11歳では、女性の平均の方が高くなっています。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -209,6 +275,7 @@
         </svg>
       </div>
     </div>
+    <p class="updated">最終更新日：<time datetime="2026-12-19">2026年12月19日</time></p>
     <p class="lead">20歳以上の身長の平均は、男性<mark>168.4cm</mark>、女性<mark>154.9cm</mark>です。たとえば20〜29歳の男性で174cmなら、同じ区分の中で高い方から<mark>約32%</mark>です。</p>
 
     <figure>
@@ -302,7 +369,7 @@
 
     <section class="ch" id="table">
       <span class="no">03</span>
-      <h2>身長の平均：年代別・男女別の表</h2>
+      <h2>身長の平均と標準偏差：年代別・男女別の一覧</h2>
       <p>20〜59歳の平均は男性170.5〜171.6cm、女性157.6〜158.2cmとほぼ同じで、それより上の年代ほど低くなり、80歳以上では男性162.0cm、女性148.6cmです。20〜59歳は10歳ごと、60〜79歳は5歳ごと、その上は80歳以上をまとめた表で、いちばん下の行は20歳以上全体の平均です。単位はcm。標準偏差は、人によるばらつきの大きさを表す数字です（小さいほど、みんな平均の近くに集まっています）。赤字は、表ごとに男女それぞれで平均がいちばん高い区分です。</p>
 <div class="tw"><table><thead>
 <tr class="grp"><th scope="col" rowspan="2">年齢</th><th scope="colgroup" colspan="2">男性</th><th scope="colgroup" colspan="2">女性</th></tr>
@@ -341,7 +408,7 @@
 
     <section class="ch" id="quick">
       <span class="no">04</span>
-      <h2>身長別・高い方から何%の早見表</h2>
+      <h2>身長ごとの割合：高い方から何%の早見表</h2>
       <p>代表的な年代の区分の平均と標準偏差から計算した、「その身長より高い人」の割合の目安です。身長はcmです。50%前後なら、同じ年代・性別のちょうど真ん中あたりです。</p>
       <h3>男性（高い方から何%）</h3>
       <p class="scrollhint">表は横にスクロールできます →</p>
@@ -367,6 +434,26 @@
 <tr><th scope="row">170cm</th><td style="background:rgba(232,32,42,0.0015)">0.8%</td><td style="background:rgba(232,32,42,0.0006)">0.3%</td><td style="background:rgba(232,32,42,0.0004)">0.2%</td><td style="background:rgba(232,32,42,0.0004)">0.2%</td><td>0.1%未満</td><td>0.1%未満</td><td>0.1%未満</td></tr>
 <tr><th scope="row">175cm</th><td>0.1%未満</td><td>0.1%未満</td><td>0.1%未満</td><td>0.1%未満</td><td>0.1%未満</td><td>0.1%未満</td><td>0.1%未満</td></tr>
 </tbody></table></div>
+    </section>
+
+    <section class="ch" id="faq">
+      <span class="no">05</span>
+      <h2>身長についてのよくある質問</h2>
+      <h3>身長の中央値は？</h3>
+      <p>身長の中央値は、このページのもとにした調査の表では公表されていません。分布が左右対称に近ければ、中央値は平均（20歳以上の男性168.4cm、女性154.9cm）に近い値になります。</p>
+      <p class="note">表にあるのは平均値と標準偏差です。中央値は、背の順に並べたときにちょうど真ん中に来る人の身長のことです。</p>
+      <h3>身長の分布はどうなっている？</h3>
+      <p>20〜29歳の男性の場合、平均171.4cmを中心に、約68%の人が165.9〜176.9cmに入る推定です。20〜29歳の女性では、同じ割合の人が153.0〜163.0cmに入ります。</p>
+      <p class="note">平均から標準偏差（男性5.5cm、女性5.0cm）1つ分の範囲を、左右対称の山の形（正規分布）と仮定して計算しました。実際の分布とは、ずれる場合があります。</p>
+      <h3>18歳の平均身長は？</h3>
+      <p>18歳の平均身長は、男性170.1cm、女性155.5cmです。</p>
+      <p class="note">前後の年齢は、17歳が男性169.7cm・女性158.3cm、19歳が男性169.1cm・女性158.9cmです。</p>
+      <h3>身長が高い方から何%かの目安は？</h3>
+      <p>20〜29歳の男性の場合、175cmで高い方から26%、180cmで5.9%の推定です。20〜29歳の女性の場合は、160cmで34%、165cmで8.1%です。</p>
+      <p class="note">同じ身長でも年代で変わり、175cmの男性は80歳以上の中では高い方から0.3%です。ほかの身長は、早見表か計算ツールで確かめられます。</p>
+      <h3>男女の身長差はどのくらい？</h3>
+      <p>20歳以上の平均では、男性が女性より13.5cm高く、男性168.4cm、女性154.9cmです。</p>
+      <p class="note">20歳以上の年代別に見ると、差は12.9〜14.0cmです。10歳と11歳では、女性の平均の方が高くなっています。</p>
     </section>
 
     <section class="ch" id="caution">
