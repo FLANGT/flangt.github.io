@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>年収は上位何%？年代別・男女別の分布と、あなたの位置がわかる計算ツール｜N%</title>
+  <meta name="description" content="年収は上位何%？年代別・男女別の年収の分布を紹介。性別・年齢・年収の区分を選ぶと、同じ年代・性別の仕事をしている人の中で上位何%くらいかの目安がわかる計算ツール付き。総務省「令和4年就業構造基本調査」をもとにした割合です。">
+  <link rel="canonical" href="https://flangt.github.io/income/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/n-percent/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/n-percent/img/favicon-48.png">
+  <link rel="apple-touch-icon" href="/n-percent/img/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="N%">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="年収は上位何%？年代別・男女別の分布と、あなたの位置がわかる計算ツール">
+  <meta property="og:description" content="年収は上位何%？年代別・男女別の年収の分布を紹介。性別・年齢・年収の区分を選ぶと、同じ年代・性別の仕事をしている人の中で上位何%くらいかの目安がわかる計算ツール付き。総務省「令和4年就業構造基本調査」をもとにした割合です。">
+  <meta property="og:url" content="https://flangt.github.io/income/">
+  <meta property="og:image" content="https://flangt.github.io/n-percent/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="N%｜1.2億人の中で、あなたは何%？">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://flangt.github.io/n-percent/img/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&text=N%25&display=swap">
+  <style>
+    /* 色の決まり（B案：データ図鑑）。常に明るい配色に固定し、ダークモードでも切り替えない */
+    :root {
+      color-scheme: light;
+      --paper: #F6F3EC;  /* 背景の紙 */
+      --ink: #1A1A1A;    /* 文字（紙の上で 15.7:1） */
+      --red: #E8202A;    /* 差し色。大きい数字・図の塗り・アイコンに使う（紙の上で 4.06:1 なので小さい文字には使わない） */
+      --red-text: #C8161F; /* 16px未満の赤い文字（紙の上で 5.28:1、白の上で 5.85:1） */
+      --sub: #6B655E;    /* 補助文字（紙の上で 5.19:1、白の上で 5.76:1） */
+      --rule: #DDD6CA;   /* 罫線 */
+      --white: #FFFFFF;  /* 図や入力欄の面 */
+      --radius: 4px;     /* 角丸は小さく */
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--paper); }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      font-weight: 400;
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+      -webkit-text-size-adjust: 100%;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+    a { color: var(--ink); }
+
+    /* 上部の帯 */
+    .topbar { border-bottom: 1px solid var(--rule); }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+    .logo { font-family: "Dela Gothic One", sans-serif; color: var(--red); text-decoration: none; font-size: 26px; line-height: 1; padding: 8px 0; }
+    .tagline { font-size: 12px; color: var(--sub); line-height: 1.5; text-align: right; }
+
+    /* 見出しまわり */
+    main.wrap { padding-top: 48px; }
+    .kicker { color: var(--red-text); font-size: 12px; font-weight: 700; letter-spacing: 0.22em; margin: 0 0 12px; }
+    h1 { font-size: clamp(24px, 5.6vw, 36px); font-weight: 900; line-height: 1.45; margin: 0 0 20px; }
+    .hero { display: flex; align-items: center; gap: 28px; margin: 0 0 20px; }
+    .hero h1 { flex: 1 1 auto; margin: 0; min-width: 0; }
+    .illus { flex: none; width: 180px; }
+    .illus svg { display: block; width: 100%; height: auto; }
+    .updated { font-size: 12px; color: var(--sub); margin: 0 0 8px; }
+    .lead { font-size: 16px; margin: 0 0 32px; }
+    mark { background: linear-gradient(transparent 62%, rgba(232, 32, 42, 0.22) 62%); color: inherit; font-weight: 700; padding: 0 1px; }
+
+    /* 図の枠 */
+    .panel { background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius); padding: 20px; }
+    figure { margin: 0 0 32px; }
+    .figcap { font-size: 13px; color: var(--sub); line-height: 1.7; margin: 0 0 12px; }
+    .figcap b { color: var(--ink); }
+    .panel svg { display: block; width: 100%; height: auto; max-width: 520px; margin: 0 auto; }
+
+    /* 男女の代表値 */
+    .reps { border-top: 3px solid var(--ink); display: grid; grid-template-columns: 1fr 1fr; }
+    .rep { padding: 16px 0 4px; min-width: 0; }
+    .rep + .rep { border-left: 1px solid var(--rule); padding-left: 20px; }
+    .rep .lab { font-size: 14px; font-weight: 700; }
+    .rep .num { font-size: clamp(36px, 9.5vw, 52px); font-weight: 900; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rep .num small { font-size: 16px; font-weight: 700; margin-left: 4px; }
+    .rep .cap { font-size: 12px; color: var(--sub); line-height: 1.6; }
+
+    /* 番号つきの章 */
+    .ch { margin: 64px 0 0; }
+    .no { display: block; color: var(--red-text); font-size: 14px; font-weight: 700; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; line-height: 1.4; }
+    h2 { font-size: clamp(20px, 4.6vw, 26px); font-weight: 900; line-height: 1.5; margin: 4px 0 20px; padding: 0 0 12px; border-bottom: 1px solid var(--rule); }
+    h3 { font-size: 15px; font-weight: 700; margin: 28px 0 8px; }
+    p { margin: 0 0 16px; }
+    .note { font-size: 14px; }
+
+    /* 計算ツール */
+    .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--sub); line-height: 1.5; }
+    .field select, .field input {
+      width: 100%; min-height: 44px; font: inherit; font-size: 18px; font-weight: 700; color: var(--ink);
+      padding: 6px 2px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background-color: transparent;
+      -webkit-appearance: none; appearance: none;
+    }
+    .field select {
+      padding-right: 20px; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231A1A1A' stroke-width='2'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 4px center;
+    }
+    .field input::placeholder { color: var(--sub); font-weight: 400; }
+    .field select:focus, .field input:focus { outline: none; border-bottom-width: 3px; padding-bottom: 5px; }
+    .go {
+      margin: 20px 0 0; min-height: 48px; padding: 10px 36px; font: inherit; font-size: 16px; font-weight: 700;
+      background: var(--ink); color: var(--white); border: 0; border-radius: var(--radius); cursor: pointer;
+    }
+    .go:focus-visible { outline: 2px solid var(--red-text); outline-offset: 2px; }
+    .result { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--rule); min-height: 76px; }
+    .result .big { color: var(--red); font-weight: 900; font-size: 40px; line-height: 1.15; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .result .big .pre { color: var(--ink); font-size: 15px; font-weight: 700; margin-right: 6px; }
+    .result .big .post { color: var(--ink); font-size: 15px; font-weight: 700; margin-left: 4px; }
+    .result .sub { flex: 1 1 220px; font-size: 13px; color: var(--sub); line-height: 1.7; }
+    .result .msg { font-size: 14px; }
+    .result .echo { flex: 0 0 100%; font-size: 12px; color: var(--sub); line-height: 1.6; }
+    @keyframes npflash { from { opacity: .25; } to { opacity: 1; } }
+    .result .big.flash { animation: npflash .4s ease-out; }
+    @media (prefers-reduced-motion: reduce) { .result .big.flash { animation: none; } }
+    .appnote { font-size: 12px; line-height: 1.7; color: var(--sub); margin: 16px 0 0; }
+
+    /* 表（罫線だけ） */
+    .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+    th, td { padding: 8px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--rule); }
+    thead th { font-size: 12px; font-weight: 700; color: var(--sub); border-bottom: 2px solid var(--ink); }
+    thead th:first-child, tbody th { text-align: left; }
+    thead tr.grp th { color: var(--ink); text-align: center; border-bottom: 1px solid var(--rule); }
+    tbody th { font-weight: 700; }
+    td.max { color: var(--red-text); font-weight: 700; }
+    .scrollhint { display: none; font-size: 12px; color: var(--sub); margin: 0 0 4px; }
+    tr.total th, tr.total td { border-top: 2px solid var(--ink); }
+    details { margin: 0 0 16px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    summary { cursor: pointer; font-weight: 700; font-size: 14px; padding: 12px 0; min-height: 44px; }
+    details[open] summary { border-bottom: 1px solid var(--rule); }
+
+    /* 末尾の案内 */
+    .app { margin: 72px 0 0; padding: 24px 0 0; border-top: 3px solid var(--ink); display: flex; gap: 16px; align-items: flex-start; }
+    .icon {
+      flex: none; width: 64px; height: 64px; border-radius: 14px; background: var(--red); color: var(--white);
+      font-family: "Dela Gothic One", sans-serif; font-size: 22px; line-height: 1; display: flex; align-items: center; justify-content: center;
+    }
+    .app h2 { font-size: 18px; border: 0; padding: 0; margin: 0 0 6px; }
+    .app p { font-size: 14px; margin: 0 0 8px; }
+    .app .cta { color: var(--red-text); font-weight: 700; text-decoration: none; display: inline-block; padding: 8px 0; }
+    .app .cta:hover { text-decoration: underline; }
+    footer { margin: 48px 0 0; padding: 20px 0 40px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--sub); }
+
+    @media (max-width: 480px) {
+      .wrap { padding: 0 16px; }
+      .panel { padding: 16px 12px; }
+      .fields { gap: 10px; }
+      .field select, .field input { font-size: 16px; }
+      .rep + .rep { padding-left: 14px; }
+      .result .big { font-size: 34px; }
+      th, td { padding: 8px 6px; }
+      table { font-size: 13px; }
+      .scrollhint { display: block; }
+      .hero { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .illus { width: 40%; }
+    }
+  
+
+    /* 割合型ページだけの追加 */
+    .fields.inc { grid-template-columns: 1fr 1fr; }
+    .fields.inc .field:last-child { grid-column: 1 / -1; }
+    .hist-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; font-size: 12px; color: var(--sub); line-height: 1.5; }
+    .hist-legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+    .hist-legend .sw.own { background: var(--red); }
+    .hist-legend .sw.hi { background: rgba(232, 32, 42, 0.28); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://flangt.github.io/income/#webpage",
+      "url": "https://flangt.github.io/income/",
+      "name": "年収は上位何%？年代別・男女別の分布と、あなたの位置がわかる計算ツール｜N%",
+      "description": "年収は上位何%？年代別・男女別の年収の分布を紹介。性別・年齢・年収の区分を選ぶと、同じ年代・性別の仕事をしている人の中で上位何%くらいかの目安がわかる計算ツール付き。総務省「令和4年就業構造基本調査」をもとにした割合です。",
+      "inLanguage": "ja",
+      "dateModified": "2026-12-21"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://flangt.github.io/income/#faq",
+      "isPartOf": {
+        "@id": "https://flangt.github.io/income/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "年収の「真ん中」はどのくらい？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "仕事をしている人全体では、300～399万円の区分に真ん中（低い区分から足していって、累計が50%に届く位置）があります。男性は400～499万円、女性は200～249万円の区分です。金額そのものの平均や中央値は、元のデータが区分ごとの割合のため出していません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "30代の年収の分布は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "仕事をしている男性は、700万円〜の区分の人が30〜34歳で8.4%、35〜39歳で17%です。真ん中の区分は30〜34歳が400～499万円、35〜39歳が400～499万円です。仕事をしている女性は、700万円〜の区分の人が30〜34歳で2.4%、35〜39歳で2.7%です。真ん中の区分は30〜34歳が250～299万円、35〜39歳が200～249万円です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "この年収は、会社員の給与の統計と同じ？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "このページは、総務省『令和4年就業構造基本調査』の「主な仕事からの年間収入」を区分ごとの割合にしたものです。対象は仕事をしている人全体で、会社員に限りません。ほかの調査の数字とは、対象や定義が違うことがあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "なぜ上位の数字が幅になるの？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "元のデータが「400～499万円」のような区分ごとの割合で、区分の中のどこにいるかが分からないためです。自分の区分より高い区分の合計から、自分の区分を含めた合計までの幅で示しています。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="logo" href="/">N%</a>
+      <span class="tagline">データで見る、日本の「ふつう」</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="kicker">DATA ／ お金・仕事</p>
+    <div class="hero">
+      <h1>年収は上位何%？年代別・男女別の分布で、あなたの位置がわかる</h1>
+    </div>
+    <p class="updated">最終更新日：<time datetime="2026-12-21">2026年12月21日</time></p>
+    <p class="lead">仕事をしている男性30〜34歳のうち、年収が400～499万円の人は21.9%、それより高い区分の人は34.0%です。</p>
+
+    <figure>
+      <div class="panel">
+        <p class="figcap" id="fig1cap"><b>男性・30〜34歳で、400～499万円の人の位置</b>。仕事をしている男性30〜34歳の、年収の区分ごとの割合です。</p>
+        <svg id="fig1" viewBox="0 0 400 240" role="img" aria-label="男性・30〜34歳の年収の分布の中で、400～499万円の位置。上位34〜56%"></svg>
+        <div class="hist-legend" id="fig1leg"><span><i class="sw own"></i>あなたの区分</span><span><i class="sw hi"></i>それより高い区分（合計34%）</span></div>
+      </div>
+    </figure>
+
+    <section class="ch" id="calc-tool">
+      <span class="no">01</span>
+      <h2>年収の位置を計算する</h2>
+      <p>性別・年齢・年収の区分を選んで「計算する」を押すと、同じ年代・性別の仕事をしている人の中で、上位何%くらいかの目安が出ます。</p>
+      <form class="panel" id="calc" novalidate>
+        <div class="fields inc">
+          <div class="field"><label for="sex">性別</label>
+            <select id="sex"><option value="m" selected>男性</option><option value="f">女性</option></select></div>
+          <div class="field"><label for="age">年齢（歳）</label>
+            <input id="age" type="number" inputmode="numeric" min="0" max="120" step="1" placeholder="例：32" value="32"></div>
+          <div class="field"><label for="inc">年収の区分</label>
+            <select id="inc"><option value="0">50万円未満</option><option value="1">50～99万円</option><option value="2">100～149万円</option><option value="3">150～199万円</option><option value="4">200～249万円</option><option value="5">250～299万円</option><option value="6">300～399万円</option><option value="7" selected>400～499万円</option><option value="8">500～599万円</option><option value="9">600～699万円</option><option value="10">700～799万円</option><option value="11">800～899万円</option><option value="12">900～999万円</option><option value="13">1000～1249万円</option><option value="14">1250～1499万円</option><option value="15">1500万円以上</option></select></div>
+        </div>
+        <button type="submit" class="go">計算する</button>
+        <div class="result" id="result" role="status" aria-live="polite"><div class="big"><span class="pre">上位</span>34〜56<span class="post">%</span></div><div class="sub">男性 30〜34歳（仕事をしている人）の中で、400～499万円の区分の人は22%です。区分の中のどこかで上位の数字が変わるため、34%（それより高い区分の合計）から56%（自分の区分を含めた合計）の幅で出しています。</div></div>
+        <p class="appnote">N%アプリでも、年収は区分から選んで答えます。</p>
+      </form>
+      <noscript><p class="note">計算ツールにはJavaScriptが必要です。下の表をご覧ください。</p></noscript>
+    </section>
+
+    <section class="ch" id="dist">
+      <span class="no">02</span>
+      <h2>年代別・男女別の年収の分布</h2>
+      <p>年齢の区分ごとに、年収の区分の割合をまとめました。「真ん中の区分」は、低い区分から順に足していって、累計が50%に届く区分（中央値が入る区分）です。平均や中央値の金額は、元のデータに無いため出していません。対象は仕事をしている人です。</p>
+      <h3>男性（年齢の区分ごとの割合。単位：%）</h3>
+      <p class="scrollhint">表は横にスクロールできます →</p>
+<div class="tw"><table><thead><tr><th scope="col">年齢</th><th scope="col">〜299万円</th><th scope="col">300〜499万円</th><th scope="col">500〜699万円</th><th scope="col">700万円〜</th><th scope="col">真ん中の区分</th></tr></thead><tbody>
+<tr><th scope="row">15〜19歳</th><td>97</td><td>3.2</td><td>0.1未満</td><td>0.1未満</td><td>50～99万円</td></tr>
+<tr><th scope="row">20〜24歳</th><td>71</td><td>27</td><td>1.9</td><td>0.3</td><td>200～249万円</td></tr>
+<tr><th scope="row">25〜29歳</th><td>33</td><td>51</td><td>13</td><td>2.6</td><td>300～399万円</td></tr>
+<tr><th scope="row">30〜34歳</th><td>23</td><td>43</td><td>26</td><td>8.4</td><td>400～499万円</td></tr>
+<tr><th scope="row">35〜39歳</th><td>20</td><td>36</td><td>28</td><td>17</td><td>400～499万円</td></tr>
+<tr><th scope="row">40〜44歳</th><td>18</td><td>32</td><td>26</td><td>23</td><td>400～499万円</td></tr>
+<tr><th scope="row">45〜49歳</th><td>17</td><td>29</td><td>25</td><td>29</td><td>500～599万円</td></tr>
+<tr><th scope="row">50〜54歳</th><td>18</td><td>26</td><td>23</td><td>34</td><td>500～599万円</td></tr>
+<tr><th scope="row">55〜59歳</th><td>20</td><td>23</td><td>21</td><td>36</td><td>500～599万円</td></tr>
+<tr><th scope="row">60〜64歳</th><td>39</td><td>32</td><td>12</td><td>16</td><td>300～399万円</td></tr>
+<tr><th scope="row">65〜69歳</th><td>66</td><td>19</td><td>6.3</td><td>8.7</td><td>200～249万円</td></tr>
+<tr><th scope="row">70〜74歳</th><td>76</td><td>13</td><td>4.1</td><td>6.3</td><td>150～199万円</td></tr>
+<tr><th scope="row">75〜79歳</th><td>77</td><td>12</td><td>3.9</td><td>7.2</td><td>100～149万円</td></tr>
+<tr><th scope="row">80〜84歳</th><td>76</td><td>11</td><td>4.9</td><td>8.7</td><td>100～149万円</td></tr>
+<tr><th scope="row">85歳以上</th><td>68</td><td>13</td><td>6.8</td><td>13</td><td>100～149万円</td></tr>
+</tbody></table></div>
+      <h3>女性（年齢の区分ごとの割合。単位：%）</h3>
+      <p class="scrollhint">表は横にスクロールできます →</p>
+<div class="tw"><table><thead><tr><th scope="col">年齢</th><th scope="col">〜299万円</th><th scope="col">300〜499万円</th><th scope="col">500〜699万円</th><th scope="col">700万円〜</th><th scope="col">真ん中の区分</th></tr></thead><tbody>
+<tr><th scope="row">15〜19歳</th><td>99</td><td>1.1</td><td>0.1未満</td><td>0.1未満</td><td>50～99万円</td></tr>
+<tr><th scope="row">20〜24歳</th><td>82</td><td>17</td><td>0.5</td><td>0.1</td><td>200～249万円</td></tr>
+<tr><th scope="row">25〜29歳</th><td>56</td><td>39</td><td>4.8</td><td>0.5</td><td>250～299万円</td></tr>
+<tr><th scope="row">30〜34歳</th><td>58</td><td>31</td><td>8.3</td><td>2.4</td><td>250～299万円</td></tr>
+<tr><th scope="row">35〜39歳</th><td>64</td><td>25</td><td>8.4</td><td>2.7</td><td>200～249万円</td></tr>
+<tr><th scope="row">40〜44歳</th><td>65</td><td>22</td><td>8.9</td><td>3.9</td><td>200～249万円</td></tr>
+<tr><th scope="row">45〜49歳</th><td>66</td><td>20</td><td>9.2</td><td>4.7</td><td>200～249万円</td></tr>
+<tr><th scope="row">50〜54歳</th><td>68</td><td>18</td><td>8.4</td><td>5.6</td><td>200～249万円</td></tr>
+<tr><th scope="row">55〜59歳</th><td>68</td><td>17</td><td>7.8</td><td>6.7</td><td>200～249万円</td></tr>
+<tr><th scope="row">60〜64歳</th><td>81</td><td>13</td><td>3.1</td><td>2.4</td><td>150～199万円</td></tr>
+<tr><th scope="row">65〜69歳</th><td>89</td><td>7.4</td><td>1.5</td><td>1.9</td><td>100～149万円</td></tr>
+<tr><th scope="row">70〜74歳</th><td>91</td><td>5.4</td><td>1.6</td><td>2.0</td><td>50～99万円</td></tr>
+<tr><th scope="row">75〜79歳</th><td>90</td><td>5.6</td><td>2.3</td><td>2.3</td><td>50～99万円</td></tr>
+<tr><th scope="row">80〜84歳</th><td>86</td><td>7.8</td><td>3.1</td><td>3.0</td><td>50～99万円</td></tr>
+<tr><th scope="row">85歳以上</th><td>77</td><td>11</td><td>5.7</td><td>5.6</td><td>100～149万円</td></tr>
+</tbody></table></div>
+      <p class="note">四捨五入のため、1行の合計が100%にならない場合があります。</p>
+      <details>
+        <summary>区分ごとの全数字を見る</summary>
+      <h3>男性（年齢の区分ごとの割合。単位：%）</h3>
+      <p class="scrollhint">表は横にスクロールできます →</p>
+<div class="tw"><table><thead><tr><th scope="col">年齢</th><th scope="col">50万円未満</th><th scope="col">50～99万円</th><th scope="col">100～149万円</th><th scope="col">150～199万円</th><th scope="col">200～249万円</th><th scope="col">250～299万円</th><th scope="col">300～399万円</th><th scope="col">400～499万円</th><th scope="col">500～599万円</th><th scope="col">600～699万円</th><th scope="col">700～799万円</th><th scope="col">800～899万円</th><th scope="col">900～999万円</th><th scope="col">1000～1249万円</th><th scope="col">1250～1499万円</th><th scope="col">1500万円以上</th></tr></thead><tbody>
+<tr><th scope="row">15〜19歳</th><td>32</td><td>37</td><td>5.7</td><td>6.0</td><td>11</td><td>5.6</td><td>2.8</td><td>0.4</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td></tr>
+<tr><th scope="row">20〜24歳</th><td>9.7</td><td>18</td><td>5.6</td><td>6.3</td><td>16</td><td>15</td><td>21</td><td>6.3</td><td>1.6</td><td>0.3</td><td>0.2</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td></tr>
+<tr><th scope="row">25〜29歳</th><td>1.7</td><td>2.5</td><td>3.6</td><td>4.0</td><td>10</td><td>11</td><td>29</td><td>22</td><td>8.9</td><td>3.7</td><td>1.2</td><td>0.6</td><td>0.2</td><td>0.3</td><td>0.1</td><td>0.1</td></tr>
+<tr><th scope="row">30〜34歳</th><td>1.2</td><td>1.8</td><td>2.8</td><td>3.3</td><td>6.6</td><td>7.4</td><td>21</td><td>22</td><td>17</td><td>8.5</td><td>3.5</td><td>1.7</td><td>1.2</td><td>1.5</td><td>0.3</td><td>0.3</td></tr>
+<tr><th scope="row">35〜39歳</th><td>1.5</td><td>1.5</td><td>2.0</td><td>2.9</td><td>5.5</td><td>6.6</td><td>17</td><td>19</td><td>16</td><td>11</td><td>6.3</td><td>4.1</td><td>2.1</td><td>2.8</td><td>0.7</td><td>1.0</td></tr>
+<tr><th scope="row">40〜44歳</th><td>1.4</td><td>1.5</td><td>2.1</td><td>2.6</td><td>5.2</td><td>5.5</td><td>15</td><td>17</td><td>14</td><td>12</td><td>8.5</td><td>5.0</td><td>3.1</td><td>4.2</td><td>1.1</td><td>1.6</td></tr>
+<tr><th scope="row">45〜49歳</th><td>1.7</td><td>1.4</td><td>2.2</td><td>2.4</td><td>4.5</td><td>5.0</td><td>14</td><td>15</td><td>13</td><td>12</td><td>9.5</td><td>6.1</td><td>4.2</td><td>5.7</td><td>1.5</td><td>1.8</td></tr>
+<tr><th scope="row">50〜54歳</th><td>1.8</td><td>1.3</td><td>2.3</td><td>2.4</td><td>4.9</td><td>5.5</td><td>12</td><td>13</td><td>12</td><td>11</td><td>9.5</td><td>7.3</td><td>5.0</td><td>7.4</td><td>2.1</td><td>2.3</td></tr>
+<tr><th scope="row">55〜59歳</th><td>1.9</td><td>1.8</td><td>2.5</td><td>2.9</td><td>5.2</td><td>5.4</td><td>12</td><td>11</td><td>11</td><td>10.0</td><td>10</td><td>7.8</td><td>5.4</td><td>7.7</td><td>2.2</td><td>3.4</td></tr>
+<tr><th scope="row">60〜64歳</th><td>2.7</td><td>3.3</td><td>5.1</td><td>5.9</td><td>12</td><td>11</td><td>19</td><td>13</td><td>7.3</td><td>5.0</td><td>3.7</td><td>3.0</td><td>2.0</td><td>3.3</td><td>1.2</td><td>2.9</td></tr>
+<tr><th scope="row">65〜69歳</th><td>6.9</td><td>11</td><td>14</td><td>12</td><td>14</td><td>8.5</td><td>13</td><td>6.7</td><td>3.7</td><td>2.5</td><td>1.5</td><td>1.2</td><td>1.1</td><td>1.7</td><td>0.9</td><td>2.3</td></tr>
+<tr><th scope="row">70〜74歳</th><td>12</td><td>17</td><td>17</td><td>12</td><td>12</td><td>6.3</td><td>8.6</td><td>4.7</td><td>2.4</td><td>1.6</td><td>1.1</td><td>0.7</td><td>0.6</td><td>1.4</td><td>0.7</td><td>2.0</td></tr>
+<tr><th scope="row">75〜79歳</th><td>18</td><td>19</td><td>16</td><td>11</td><td>8.3</td><td>5.2</td><td>8.1</td><td>3.5</td><td>2.5</td><td>1.4</td><td>0.9</td><td>1.0</td><td>0.8</td><td>2.0</td><td>0.7</td><td>1.9</td></tr>
+<tr><th scope="row">80〜84歳</th><td>22</td><td>19</td><td>13</td><td>8.4</td><td>8.7</td><td>4.8</td><td>7.0</td><td>3.8</td><td>3.5</td><td>1.4</td><td>1.2</td><td>1.1</td><td>1.1</td><td>1.7</td><td>0.7</td><td>2.9</td></tr>
+<tr><th scope="row">85歳以上</th><td>23</td><td>17</td><td>11</td><td>7.2</td><td>5.8</td><td>3.4</td><td>8.0</td><td>4.8</td><td>4.0</td><td>2.8</td><td>1.7</td><td>1.3</td><td>1.7</td><td>3.6</td><td>0.4</td><td>4.2</td></tr>
+</tbody></table></div>
+      <h3>女性（年齢の区分ごとの割合。単位：%）</h3>
+      <p class="scrollhint">表は横にスクロールできます →</p>
+<div class="tw"><table><thead><tr><th scope="col">年齢</th><th scope="col">50万円未満</th><th scope="col">50～99万円</th><th scope="col">100～149万円</th><th scope="col">150～199万円</th><th scope="col">200～249万円</th><th scope="col">250～299万円</th><th scope="col">300～399万円</th><th scope="col">400～499万円</th><th scope="col">500～599万円</th><th scope="col">600～699万円</th><th scope="col">700～799万円</th><th scope="col">800～899万円</th><th scope="col">900～999万円</th><th scope="col">1000～1249万円</th><th scope="col">1250～1499万円</th><th scope="col">1500万円以上</th></tr></thead><tbody>
+<tr><th scope="row">15〜19歳</th><td>42</td><td>39</td><td>4.7</td><td>5.2</td><td>6.2</td><td>2.1</td><td>1.1</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td></tr>
+<tr><th scope="row">20〜24歳</th><td>9.6</td><td>17</td><td>7.5</td><td>10.0</td><td>22</td><td>16</td><td>15</td><td>2.8</td><td>0.5</td><td>0.1未満</td><td>0.1</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td></tr>
+<tr><th scope="row">25〜29歳</th><td>2.6</td><td>4.9</td><td>7.3</td><td>7.9</td><td>18</td><td>15</td><td>26</td><td>13</td><td>4.0</td><td>0.8</td><td>0.3</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td><td>0.1未満</td></tr>
+<tr><th scope="row">30〜34歳</th><td>3.9</td><td>9.2</td><td>11</td><td>8.2</td><td>15</td><td>11</td><td>19</td><td>12</td><td>6.3</td><td>2.0</td><td>1.0</td><td>0.5</td><td>0.4</td><td>0.3</td><td>0.1未満</td><td>0.1</td></tr>
+<tr><th scope="row">35〜39歳</th><td>5.0</td><td>13</td><td>14</td><td>8.7</td><td>14</td><td>9.6</td><td>15</td><td>9.9</td><td>5.6</td><td>2.8</td><td>1.1</td><td>0.5</td><td>0.4</td><td>0.5</td><td>0.1未満</td><td>0.2</td></tr>
+<tr><th scope="row">40〜44歳</th><td>4.9</td><td>16</td><td>15</td><td>8.1</td><td>12</td><td>8.3</td><td>13</td><td>9.0</td><td>5.4</td><td>3.5</td><td>1.7</td><td>0.6</td><td>0.5</td><td>0.6</td><td>0.2</td><td>0.3</td></tr>
+<tr><th scope="row">45〜49歳</th><td>4.3</td><td>17</td><td>16</td><td>8.6</td><td>12</td><td>7.8</td><td>12</td><td>8.1</td><td>5.5</td><td>3.8</td><td>2.1</td><td>1.2</td><td>0.4</td><td>0.7</td><td>0.2</td><td>0.3</td></tr>
+<tr><th scope="row">50〜54歳</th><td>4.3</td><td>18</td><td>17</td><td>9.1</td><td>12</td><td>7.6</td><td>11</td><td>7.1</td><td>5.0</td><td>3.4</td><td>2.4</td><td>1.4</td><td>0.6</td><td>0.8</td><td>0.2</td><td>0.2</td></tr>
+<tr><th scope="row">55〜59歳</th><td>5.4</td><td>17</td><td>18</td><td>9.1</td><td>12</td><td>6.9</td><td>11</td><td>6.7</td><td>4.5</td><td>3.3</td><td>2.9</td><td>1.7</td><td>0.7</td><td>0.8</td><td>0.2</td><td>0.4</td></tr>
+<tr><th scope="row">60〜64歳</th><td>7.1</td><td>22</td><td>21</td><td>12</td><td>13</td><td>7.0</td><td>8.9</td><td>4.2</td><td>1.8</td><td>1.3</td><td>0.7</td><td>0.4</td><td>0.4</td><td>0.4</td><td>0.1</td><td>0.3</td></tr>
+<tr><th scope="row">65〜69歳</th><td>13</td><td>29</td><td>23</td><td>9.9</td><td>9.3</td><td>4.2</td><td>4.8</td><td>2.6</td><td>1.0</td><td>0.6</td><td>0.4</td><td>0.3</td><td>0.3</td><td>0.4</td><td>0.1</td><td>0.4</td></tr>
+<tr><th scope="row">70〜74歳</th><td>19</td><td>33</td><td>21</td><td>8.4</td><td>6.1</td><td>3.1</td><td>3.7</td><td>1.6</td><td>1.1</td><td>0.5</td><td>0.3</td><td>0.4</td><td>0.4</td><td>0.5</td><td>0.2</td><td>0.3</td></tr>
+<tr><th scope="row">75〜79歳</th><td>24</td><td>33</td><td>17</td><td>7.6</td><td>5.3</td><td>2.7</td><td>3.8</td><td>1.8</td><td>1.3</td><td>0.9</td><td>0.3</td><td>0.7</td><td>0.5</td><td>0.6</td><td>0.1</td><td>0.1</td></tr>
+<tr><th scope="row">80〜84歳</th><td>27</td><td>30</td><td>13</td><td>7.9</td><td>6.2</td><td>2.4</td><td>4.9</td><td>2.9</td><td>1.8</td><td>1.2</td><td>0.4</td><td>0.6</td><td>0.5</td><td>0.9</td><td>0.2</td><td>0.4</td></tr>
+<tr><th scope="row">85歳以上</th><td>26</td><td>21</td><td>16</td><td>6.4</td><td>4.9</td><td>2.7</td><td>6.9</td><td>4.5</td><td>2.7</td><td>3.1</td><td>0.1</td><td>0.6</td><td>0.1</td><td>3.2</td><td>0.8</td><td>0.8</td></tr>
+</tbody></table></div>
+      </details>
+    </section>
+
+    <section class="ch" id="quick">
+      <span class="no">03</span>
+      <h2>年収ごとの上位何%の早見表</h2>
+      <p>年収の区分ごとに、同じ年代・性別の仕事をしている人の中で上位何%くらいかを、幅で示しました。「約◯」は、幅の両端が同じ表記になった区分です。最上位の区分は、区分の中の位置が分からないため「◯以内」で示しています。</p>
+      <h3>男性（上位何%の幅。単位：%）</h3>
+      <p class="scrollhint">表は横にスクロールできます →</p>
+<div class="tw"><table><thead><tr><th scope="col">年収の区分</th><th scope="col">25〜29歳</th><th scope="col">35〜39歳</th><th scope="col">45〜49歳</th><th scope="col">55〜59歳</th></tr></thead><tbody>
+<tr><th scope="row">300～399万円</th><td>37〜67</td><td>63〜80</td><td>69〜83</td><td>68〜80</td></tr>
+<tr><th scope="row">400～499万円</th><td>15〜37</td><td>44〜63</td><td>54〜69</td><td>57〜68</td></tr>
+<tr><th scope="row">500～599万円</th><td>6.2〜15</td><td>28〜44</td><td>40〜54</td><td>46〜57</td></tr>
+<tr><th scope="row">600～699万円</th><td>2.6〜6.2</td><td>17〜28</td><td>29〜40</td><td>36〜46</td></tr>
+<tr><th scope="row">700～799万円</th><td>1.3〜2.6</td><td>11〜17</td><td>19〜29</td><td>26〜36</td></tr>
+<tr><th scope="row">800～899万円</th><td>0.8〜1.3</td><td>6.5〜11</td><td>13〜19</td><td>19〜26</td></tr>
+<tr><th scope="row">1000～1249万円</th><td>0.2〜0.6</td><td>1.7〜4.4</td><td>3.3〜9.0</td><td>5.7〜13</td></tr>
+<tr><th scope="row">1500万円以上</th><td>0.1以内</td><td>1.0以内</td><td>1.8以内</td><td>3.4以内</td></tr>
+</tbody></table></div>
+      <h3>女性（上位何%の幅。単位：%）</h3>
+      <p class="scrollhint">表は横にスクロールできます →</p>
+<div class="tw"><table><thead><tr><th scope="col">年収の区分</th><th scope="col">25〜29歳</th><th scope="col">35〜39歳</th><th scope="col">45〜49歳</th><th scope="col">55〜59歳</th></tr></thead><tbody>
+<tr><th scope="row">300～399万円</th><td>19〜44</td><td>21〜36</td><td>22〜34</td><td>21〜32</td></tr>
+<tr><th scope="row">400～499万円</th><td>5.2〜19</td><td>11〜21</td><td>14〜22</td><td>14〜21</td></tr>
+<tr><th scope="row">500～599万円</th><td>1.3〜5.2</td><td>5.5〜11</td><td>8.5〜14</td><td>9.9〜14</td></tr>
+<tr><th scope="row">600～699万円</th><td>0.5〜1.3</td><td>2.7〜5.5</td><td>4.7〜8.5</td><td>6.7〜9.9</td></tr>
+<tr><th scope="row">700～799万円</th><td>0.2〜0.5</td><td>1.6〜2.7</td><td>2.7〜4.7</td><td>3.7〜6.7</td></tr>
+<tr><th scope="row">800～899万円</th><td>0.1〜0.2</td><td>1.1〜1.6</td><td>1.5〜2.7</td><td>2.1〜3.7</td></tr>
+<tr><th scope="row">1000～1249万円</th><td>0.1未満</td><td>0.3〜0.8</td><td>0.5〜1.1</td><td>0.6〜1.4</td></tr>
+<tr><th scope="row">1500万円以上</th><td>0.1未満</td><td>0.2以内</td><td>0.3以内</td><td>0.4以内</td></tr>
+</tbody></table></div>
+    </section>
+
+    <section class="ch" id="faq">
+      <span class="no">04</span>
+      <h2>年収についてのよくある質問</h2>
+      <h3>年収の「真ん中」はどのくらい？</h3>
+      <p>仕事をしている人全体では、300～399万円の区分に真ん中（低い区分から足していって、累計が50%に届く位置）があります。男性は400～499万円、女性は200～249万円の区分です。金額そのものの平均や中央値は、元のデータが区分ごとの割合のため出していません。</p>
+      <h3>30代の年収の分布は？</h3>
+      <p>仕事をしている男性は、700万円〜の区分の人が30〜34歳で8.4%、35〜39歳で17%です。真ん中の区分は30〜34歳が400～499万円、35〜39歳が400～499万円です。仕事をしている女性は、700万円〜の区分の人が30〜34歳で2.4%、35〜39歳で2.7%です。真ん中の区分は30〜34歳が250～299万円、35〜39歳が200～249万円です。</p>
+      <h3>この年収は、会社員の給与の統計と同じ？</h3>
+      <p>このページは、総務省『令和4年就業構造基本調査』の「主な仕事からの年間収入」を区分ごとの割合にしたものです。対象は仕事をしている人全体で、会社員に限りません。ほかの調査の数字とは、対象や定義が違うことがあります。</p>
+      <h3>なぜ上位の数字が幅になるの？</h3>
+      <p>元のデータが「400～499万円」のような区分ごとの割合で、区分の中のどこにいるかが分からないためです。自分の区分より高い区分の合計から、自分の区分を含めた合計までの幅で示しています。</p>
+    </section>
+
+    <section class="ch" id="caution">
+      <h2>この割合についての注意</h2>
+      <p class="note">このページの割合は、総務省の調査で、仕事をしている人だけを対象にした「主な仕事からの年間収入」の区分ごとの割合です。所得が不詳の人は除いて割合を出しています（分かる人と同じ割合で各区分に振り分けたのと同じ）。区分の中の位置は分からないため、上位の数字は幅で示しています。四捨五入のため、合計が100%にならない場合があります。</p>
+    </section>
+
+    <section class="ch" id="source">
+      <h2>出典</h2>
+      <p class="note">
+        調査名：令和4年就業構造基本調査<br>
+        提供元：総務省<br>
+        調査年：2022年（令和4年）<br>
+        表：第40表 男女、配偶関係、年齢、従業上の地位・雇用形態・起業の有無、所得（主な仕事からの年間収入・収益）、教育別人口（有業者）－全国<br>
+        URL：<a href="https://www.e-stat.go.jp/stat-search/files?toukei=00200532&amp;tstat=000001163626&amp;statInfId=000040077301" target="_blank" rel="noopener">https://www.e-stat.go.jp/stat-search/files?toukei=00200532&amp;tstat=000001163626&amp;statInfId=000040077301</a><br>
+        出典：総務省『令和4年就業構造基本調査』を加工して作成<br>
+        ライセンス：政府標準利用規約2.0（CC BY 4.0互換）
+      </p>
+    </section>
+
+    <aside class="app">
+      <div class="icon" aria-hidden="true">N%</div>
+      <div>
+        <h2>ほかの項目でも、自分の位置を</h2>
+        <p>身長・握力・趣味など100項目以上を、全国の統計で見られるアプリ『N%』を、個人で作っています。</p>
+        <a class="cta" href="https://apps.apple.com/jp/app/id6834828485?pt=129462714&ct=site&mt=8">App Storeで見る →</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="wrap">運営：FLANGT ／ © 2026 FLANGT</div>
+  </footer>
+
+  <script>
+  (function () {
+    // 生成スクリプト（n_percent/tools/seo_pages/build_shares.py）が項目ファイルから書き出した設定と数字
+    var C = {"pop":"仕事をしている","choices":["50万円未満","50～99万円","100～149万円","150～199万円","200～249万円","250～299万円","300～399万円","400～499万円","500～599万円","600～699万円","700～799万円","800～899万円","900～999万円","1000～1249万円","1250～1499万円","1500万円以上"],"lowMsg":"14歳以下は、元の調査にデータがありません。","cells":[{"key":"15-19","lo":15,"hi":19},{"key":"20-24","lo":20,"hi":24},{"key":"25-29","lo":25,"hi":29},{"key":"30-34","lo":30,"hi":34},{"key":"35-39","lo":35,"hi":39},{"key":"40-44","lo":40,"hi":44},{"key":"45-49","lo":45,"hi":49},{"key":"50-54","lo":50,"hi":54},{"key":"55-59","lo":55,"hi":59},{"key":"60-64","lo":60,"hi":64},{"key":"65-69","lo":65,"hi":69},{"key":"70-74","lo":70,"hi":74},{"key":"75-79","lo":75,"hi":79},{"key":"80-84","lo":80,"hi":84},{"key":"85+","lo":85,"hi":null}],"ticks":[{"i":0,"t":"50未満"},{"i":6,"t":"300"},{"i":8,"t":"500"},{"i":10,"t":"700"},{"i":13,"t":"1000"},{"i":15,"t":"1500+"}],"S":{"all|15-19":[37.03,37.95,5.19,5.57,8.32,3.73,1.89,0.24,0.04,0.01,0.0,0.0,0.02,0.0,0.0,0.01],"all|20-24":[9.65,17.3,6.57,8.12,18.97,15.82,17.61,4.54,1.04,0.19,0.14,0.01,0.0,0.04,0.0,0.0],"all|25-29":[2.13,3.68,5.33,5.86,14.1,12.86,27.62,17.98,6.55,2.32,0.78,0.33,0.14,0.19,0.06,0.06],"all|30-34":[2.46,5.18,6.42,5.56,10.26,9.2,20.2,17.4,12.17,5.52,2.34,1.13,0.82,0.91,0.21,0.22],"all|35-39":[3.06,6.71,7.21,5.51,9.28,7.92,16.02,14.85,11.54,7.38,3.96,2.48,1.3,1.73,0.4,0.64],"all|40-44":[2.96,8.24,8.14,5.07,8.23,6.74,14.15,13.5,10.14,8.28,5.43,2.99,1.91,2.55,0.65,1.01],"all|45-49":[2.88,8.33,8.66,5.24,7.86,6.29,13.09,11.98,9.81,8.02,6.12,3.86,2.44,3.42,0.88,1.12],"all|50-54":[2.96,8.7,9.07,5.41,8.14,6.4,11.75,10.4,8.83,7.38,6.29,4.63,3.02,4.41,1.26,1.36],"all|55-59":[3.46,8.56,9.32,5.62,8.34,6.09,11.33,9.29,7.87,6.96,6.84,5.03,3.28,4.6,1.32,2.09],"all|60-64":[4.6,11.04,11.72,8.3,12.33,9.05,14.98,9.3,5.0,3.43,2.41,1.88,1.33,2.08,0.77,1.78],"all|65-69":[9.52,18.25,17.56,10.87,12.05,6.79,9.54,5.05,2.62,1.75,1.05,0.83,0.78,1.17,0.59,1.57],"all|70-74":[14.76,23.15,18.81,10.43,9.53,5.11,6.76,3.58,1.93,1.22,0.76,0.6,0.51,1.03,0.48,1.34],"all|75-79":[19.93,24.25,16.71,9.51,7.21,4.29,6.53,2.86,2.06,1.22,0.68,0.88,0.69,1.46,0.47,1.24],"all|80-84":[23.61,22.63,13.13,8.18,7.8,3.94,6.27,3.48,2.91,1.38,0.94,0.94,0.88,1.38,0.52,1.99],"all|85+":[24.24,18.53,13.06,6.92,5.47,3.14,7.6,4.64,3.43,2.9,1.11,0.97,1.11,3.43,0.53,2.9],"m|15-19":[31.69,36.91,5.74,6.04,10.73,5.57,2.81,0.41,0.09,0.0,0.0,0.0,0.0,0.0,0.0,0.02],"m|20-24":[9.74,18.1,5.63,6.26,15.9,15.15,20.74,6.28,1.63,0.31,0.15,0.02,0.0,0.06,0.01,0.01],"m|25-29":[1.69,2.54,3.59,4.02,10.35,11.2,29.26,22.2,8.89,3.68,1.23,0.56,0.21,0.34,0.1,0.11],"m|30-34":[1.22,1.83,2.81,3.34,6.56,7.35,20.99,21.87,17.13,8.5,3.46,1.65,1.22,1.45,0.33,0.28],"m|35-39":[1.49,1.48,1.99,2.88,5.5,6.59,16.8,18.85,16.4,11.15,6.3,4.08,2.08,2.76,0.66,1.0],"m|40-44":[1.39,1.47,2.13,2.57,5.17,5.45,14.87,17.22,14.06,12.27,8.53,4.95,3.09,4.19,1.05,1.6],"m|45-49":[1.65,1.36,2.17,2.37,4.53,5.03,13.75,15.24,13.45,11.61,9.53,6.1,4.19,5.72,1.47,1.83],"m|50-54":[1.84,1.32,2.29,2.4,4.91,5.45,12.45,13.09,11.99,10.64,9.52,7.26,5.02,7.39,2.12,2.32],"m|55-59":[1.89,1.8,2.52,2.85,5.16,5.43,11.95,11.39,10.58,9.95,10.01,7.76,5.37,7.68,2.22,3.43],"m|60-64":[2.74,3.27,5.13,5.93,11.5,10.52,19.47,13.02,7.33,5.02,3.65,2.98,2.0,3.31,1.23,2.9],"m|65-69":[6.92,11.06,13.74,11.5,13.9,8.54,12.66,6.71,3.73,2.54,1.5,1.17,1.11,1.71,0.91,2.32],"m|70-74":[12.33,17.06,17.35,11.65,11.58,6.3,8.59,4.73,2.44,1.63,1.05,0.71,0.6,1.35,0.68,1.95],"m|75-79":[17.52,19.35,16.29,10.6,8.34,5.22,8.09,3.5,2.49,1.38,0.87,1.03,0.83,1.96,0.67,1.87],"m|80-84":[21.75,18.73,13.26,8.36,8.71,4.78,6.99,3.8,3.51,1.43,1.24,1.11,1.07,1.69,0.68,2.89],"m|85+":[22.96,16.89,11.36,7.16,5.76,3.42,8.02,4.82,3.97,2.8,1.71,1.25,1.71,3.58,0.39,4.2],"f|15-19":[41.88,38.9,4.68,5.15,6.16,2.05,1.06,0.06,0.0,0.02,0.0,0.0,0.04,0.0,0.0,0.0],"f|20-24":[9.56,16.5,7.49,9.95,21.99,16.47,14.52,2.83,0.46,0.08,0.12,0.0,0.0,0.01,0.0,0.0],"f|25-29":[2.61,4.94,7.25,7.9,18.25,14.7,25.8,13.31,3.97,0.82,0.28,0.07,0.06,0.02,0.02,0.0],"f|30-34":[3.93,9.16,10.7,8.17,14.64,11.4,19.27,12.1,6.29,1.99,1.01,0.52,0.35,0.27,0.06,0.14],"f|35-39":[4.99,13.11,13.61,8.74,13.91,9.56,15.06,9.94,5.59,2.76,1.1,0.53,0.35,0.48,0.08,0.19],"f|40-44":[4.86,16.41,15.39,8.1,11.91,8.31,13.28,9.01,5.41,3.47,1.7,0.62,0.5,0.57,0.16,0.3],"f|45-49":[4.34,16.62,16.39,8.64,11.82,7.8,12.31,8.11,5.49,3.75,2.05,1.2,0.35,0.68,0.18,0.27],"f|50-54":[4.31,17.65,17.3,9.05,12.06,7.56,10.91,7.13,5.0,3.44,2.37,1.43,0.58,0.8,0.21,0.2],"f|55-59":[5.4,16.94,17.74,9.05,12.28,6.91,10.56,6.7,4.52,3.25,2.91,1.65,0.69,0.77,0.21,0.42],"f|60-64":[7.12,21.59,20.66,11.52,13.46,7.04,8.88,4.24,1.84,1.28,0.74,0.38,0.41,0.43,0.14,0.27],"f|65-69":[13.43,29.1,23.33,9.93,9.26,4.15,4.83,2.55,0.95,0.55,0.38,0.33,0.29,0.36,0.12,0.44],"f|70-74":[18.8,33.32,21.26,8.39,6.11,3.12,3.71,1.64,1.07,0.53,0.29,0.42,0.36,0.5,0.15,0.32],"f|75-79":[24.09,32.76,17.45,7.62,5.27,2.69,3.83,1.76,1.32,0.94,0.32,0.66,0.46,0.57,0.11,0.14],"f|80-84":[27.03,29.75,12.89,7.87,6.15,2.42,4.91,2.9,1.83,1.24,0.41,0.59,0.53,0.89,0.24,0.35],"f|85+":[26.4,21.17,15.82,6.38,4.85,2.68,6.89,4.46,2.68,3.06,0.13,0.64,0.13,3.19,0.77,0.77]}};
+    var SVGNS = "http://www.w3.org/2000/svg";
+
+    // 割合は「百分の一単位の整数」h で扱う（足し算も整数のまま。小数のまま足さない）
+    function toH(x) { return Math.round(x * 100); }
+    function clampH(h) { return Math.min(Math.max(h, 0), 10000); }
+    function r1(h) { return Math.floor((h + 5) / 10); }   // 小数1桁に丸めた値（十分の一単位の整数）
+    function r0(h) { return Math.floor((h + 50) / 100); } // 整数に丸めた値
+    // 数字だけの表記（%は付けない）。0.1未満・10%以上は整数・それ以外は小数1桁
+    function fmtn(h) {
+      h = clampH(h);
+      if (h < 10) return "0.1未満";
+      if (h >= 1000) return String(r0(h));
+      var t = r1(h);
+      return Math.floor(t / 10) + "." + (t % 10);
+    }
+    // %付きの単体表記
+    function fmtp(h) {
+      h = clampH(h);
+      return h < 10 ? "0.1%未満" : fmtn(h) + "%";
+    }
+    // 年齢を、データにある区分に当てはめる（hi が null の区分は「〜歳以上」）
+    function cellOf(age) {
+      for (var i = 0; i < C.cells.length; i++) {
+        var c = C.cells[i];
+        if (age >= c.lo && (c.hi === null || age <= c.hi)) return c;
+      }
+      return null;
+    }
+    function cellLabel(c) {
+      if (c.hi === null) return c.lo + "歳以上";
+      return c.lo === c.hi ? c.lo + "歳" : c.lo + "〜" + c.hi + "歳";
+    }
+    function sexName(sex) { return sex === "m" ? "男性" : "女性"; }
+
+    // 計算（純粋関数）：性別・年齢・年収の区分の番号 → 上位の幅と、表示用の文字
+    window.npCalc = function (sex, age, idx) {
+      var c = cellOf(Math.floor(age));
+      if (!c) return null;
+      var raw = C.S[sex + "|" + c.key];
+      if (!raw || idx < 0 || idx >= raw.length) return null;
+      var s = [], i;
+      for (i = 0; i < raw.length; i++) s.push(toH(raw[i]));
+      var own = s[idx], higher = 0;
+      for (i = idx + 1; i < s.length; i++) higher += s[i];
+      var last = idx === s.length - 1;
+      var lo = clampH(higher), hi = clampH(higher + own);
+      var a = fmtn(lo), b = fmtn(hi), text, post = "";
+      if (last) {
+        if (own < 10) { text = "0.1%未満"; }
+        else { text = fmtn(own); post = "%以内"; }
+      } else if (lo < 10) {
+        text = a === b ? "0.1%未満" : fmtp(lo) + "〜" + fmtp(hi);
+      } else if (a === b) {
+        text = "約" + a; post = "%";
+      } else {
+        text = a + "〜" + b; post = "%";
+      }
+      var head = sexName(sex) + " " + cellLabel(c) + "（" + C.pop + "人）の中で、" + C.choices[idx] + "の区分の人は" + fmtp(own) + "です。";
+      var sub;
+      if (last) {
+        sub = own < 10 ? "この区分の人は0.1%未満です。" : head + "区分の中の位置が分からないため『以内』で出しています。";
+      } else if (a === b) {
+        sub = head + (lo < 10 ? "上位の数字は、区分の中のどこでも0.1%未満になります。"
+          : "区分の中のどこにいても上位の数字はほぼ同じになるため、約" + fmtp(lo) + "としています。");
+      } else {
+        sub = head + "区分の中のどこかで上位の数字が変わるため、" + fmtp(lo) + "（それより高い区分の合計）から" + fmtp(hi) + "（自分の区分を含めた合計）の幅で出しています。";
+      }
+      return { key: c.key, label: cellLabel(c), s: s, idx: idx, own: own, higher: lo, last: last,
+               text: text, post: post, plain: "上位" + text + post, sub: sub };
+    };
+
+    // 図1：16区分のヒストグラム
+    function el(name, attrs, text) {
+      var e = document.createElementNS(SVGNS, name);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      if (text != null) e.textContent = text;
+      return e;
+    }
+    function draw(sex, r) {
+      var svg = document.getElementById("fig1");
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var W = 400, L = 12, R = 12, T = 44, base = 190, n = r.s.length;
+      var slot = (W - L - R) / n, bw = slot * 0.8, maxH = 1, i;
+      for (i = 0; i < n; i++) if (r.s[i] > maxH) maxH = r.s[i];
+      for (i = 0; i < n; i++) {
+        var hh = r.s[i], len = hh > 0 ? Math.max(hh / maxH * (base - T), i === r.idx ? 2 : 1) : (i === r.idx ? 2 : 0);
+        if (len <= 0) continue;
+        var fill = i === r.idx ? "#E8202A" : (i > r.idx ? "rgba(232,32,42,0.28)" : "#DDD6CA");
+        svg.appendChild(el("rect", { x: (L + slot * i + (slot - bw) / 2).toFixed(1), y: (base - len).toFixed(1), width: bw.toFixed(1), height: len.toFixed(1), fill: fill }));
+      }
+      svg.appendChild(el("line", { x1: L, x2: W - R, y1: base, y2: base, stroke: "#DDD6CA", "stroke-width": 1 }));
+      // 横軸の目盛りは区分の下限だけ、数個を抜粋
+      for (i = 0; i < C.ticks.length; i++) {
+        var tx = L + slot * (C.ticks[i].i + 0.5);
+        svg.appendChild(el("line", { x1: tx, x2: tx, y1: base, y2: base + 4, stroke: "#6B655E", "stroke-width": 1 }));
+        svg.appendChild(el("text", { x: tx.toFixed(1), y: base + 21, "text-anchor": "middle", "font-size": 15, fill: "#6B655E" }, C.ticks[i].t));
+      }
+      svg.appendChild(el("text", { x: W - R, y: base + 43, "text-anchor": "end", "font-size": 13, fill: "#6B655E" }, "単位：万円（各区分の下限）"));
+      // 自分の区分の上の「あなた ◯%」
+      var cx = L + slot * (r.idx + 0.5), top = base - Math.max(r.s[r.idx] / maxH * (base - T), 2);
+      var anchor = cx < 50 ? "start" : (cx > W - 50 ? "end" : "middle");
+      var lx = anchor === "start" ? L + 2 : (anchor === "end" ? W - R - 2 : cx);
+      svg.appendChild(el("text", { x: lx.toFixed(1), y: (top - 8).toFixed(1), "text-anchor": anchor, "font-size": 16, "font-weight": 700, fill: "#C8161F" }, "あなた " + fmtp(r.own)));
+      svg.setAttribute("aria-label", sexName(sex) + "・" + r.label + "の年収の分布の中で、" + C.choices[r.idx] + "の位置。" + r.plain);
+      var cap = document.getElementById("fig1cap");
+      cap.innerHTML = "";
+      var b = document.createElement("b");
+      b.textContent = sexName(sex) + "・" + r.label + "で、" + C.choices[r.idx] + "の人の位置";
+      cap.appendChild(b);
+      cap.appendChild(document.createTextNode("。" + C.pop + sexName(sex) + r.label + "の、年収の区分ごとの割合です。"));
+      // 凡例
+      var leg = document.getElementById("fig1leg");
+      leg.innerHTML = "";
+      function item(cls, label) {
+        var sp = document.createElement("span"), sw = document.createElement("i");
+        sw.className = "sw " + cls; sp.appendChild(sw); sp.appendChild(document.createTextNode(label)); leg.appendChild(sp);
+      }
+      item("own", "あなたの区分");
+      if (!r.last) item("hi", "それより高い区分（合計" + fmtp(r.higher) + "）");
+    }
+
+    var out = document.getElementById("result");
+    function show() {
+      var sex = document.getElementById("sex").value;
+      var ageV = document.getElementById("age").value;
+      var idx = Number(document.getElementById("inc").value);
+      var age = Number(ageV);
+      out.innerHTML = "";
+      var msg = document.createElement("span"); msg.className = "msg";
+      if (ageV === "" || !isFinite(age) || age < 0 || !isFinite(idx)) {
+        msg.textContent = "年齢を入れて、年収の区分を選んでください。"; out.appendChild(msg); return;
+      }
+      age = Math.floor(age);
+      if (age < C.cells[0].lo) { msg.textContent = C.lowMsg; out.appendChild(msg); return; }
+      var r = window.npCalc(sex, age, idx);
+      if (!r) { msg.textContent = age + "歳は、元の調査にデータがないため計算できません。"; out.appendChild(msg); return; }
+      var big = document.createElement("div"); big.className = "big";
+      var pre = document.createElement("span"); pre.className = "pre"; pre.textContent = "上位";
+      big.appendChild(pre); big.appendChild(document.createTextNode(r.text));
+      if (r.post) { var post = document.createElement("span"); post.className = "post"; post.textContent = r.post; big.appendChild(post); }
+      var s = document.createElement("div"); s.className = "sub"; s.textContent = r.sub;
+      out.appendChild(big); out.appendChild(s);
+      draw(sex, r);
+    }
+    // 「計算する」を押した時だけ、押した事実と入力値を結果の下に出し、大きな数字を一瞬点滅させる
+    function echo() {
+      var b = out.querySelector(".big");
+      if (!b) return;
+      var sex = document.getElementById("sex").value;
+      var e = document.createElement("div"); e.className = "echo";
+      e.textContent = sexName(sex) + "・" + Math.floor(Number(document.getElementById("age").value)) + "歳・" + C.choices[Number(document.getElementById("inc").value)] + "で計算しました。";
+      out.appendChild(e);
+      b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash");
+    }
+    document.getElementById("calc").addEventListener("submit", function (e) { e.preventDefault(); show(); echo(); });
+
+    // 開いた時点で、入力欄に入っている例の値で計算し、図1も同じ値で描く
+    show();
+  })();
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5194c31107194085b17aa348154d0283"}'></script><!-- End Cloudflare Web Analytics --></body>
+</html>
