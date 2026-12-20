@@ -122,6 +122,10 @@
     .result .big .post { color: var(--ink); font-size: 15px; font-weight: 700; margin-left: 4px; }
     .result .sub { flex: 1 1 220px; font-size: 13px; color: var(--sub); line-height: 1.7; }
     .result .msg { font-size: 14px; }
+    .result .echo { flex: 0 0 100%; font-size: 12px; color: var(--sub); line-height: 1.6; }
+    @keyframes npflash { from { opacity: .25; } to { opacity: 1; } }
+    .result .big.flash { animation: npflash .4s ease-out; }
+    @media (prefers-reduced-motion: reduce) { .result .big.flash { animation: none; } }
     .appnote { font-size: 12px; line-height: 1.7; color: var(--sub); margin: 16px 0 0; }
 
     /* 表（罫線だけ） */
@@ -627,7 +631,17 @@
       out.appendChild(big); out.appendChild(s);
       draw(sex, r, v);
     }
-    document.getElementById("calc").addEventListener("submit", function (e) { e.preventDefault(); show(); });
+    // 「計算する」を押した時だけ、押した事実と入力値を結果の下に出し、大きな数字を一瞬点滅させる（値が前回と同じでも、動いたと分かるように）
+    function echo() {
+      var b = out.querySelector(".big");
+      if (!b) return;
+      var sex = document.getElementById("sex").value;
+      var e = document.createElement("div"); e.className = "echo";
+      e.textContent = (sex === "m" ? "男性" : "女性") + "・" + Math.floor(Number(document.getElementById("age").value)) + "歳・" + num(Number(document.getElementById("val").value)) + C.unit + "で計算しました。";
+      out.appendChild(e);
+      b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash");
+    }
+    document.getElementById("calc").addEventListener("submit", function (e) { e.preventDefault(); show(); echo(); });
 
     // 開いた時点で、入力欄に入っている例の値で計算し、図1も同じ値で描く
     show();
