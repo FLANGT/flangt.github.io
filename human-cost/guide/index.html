@@ -1,0 +1,76 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ヒューマン.コストの使い方｜得たものと失ったものを相手ごとにグラフで</title><meta name="description" content="ヒューマン.コスト（ヒューマンコスト）の使い方。会った相手ごとに、得たもの・失ったものを独自開発のヒューマンマトリクスに置いて残す、iPhoneの日記アプリです。"><link rel="canonical" href="https://flangt.github.io/human-cost/guide/"><link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png"><meta name="theme-color" content="#E3F1E7"><meta property="og:title" content="ヒューマン.コストの使い方｜得たものと失ったものを相手ごとにグラフで"><meta property="og:description" content="ヒューマン.コスト（ヒューマンコスト）の使い方。会った相手ごとに、得たもの・失ったものを独自開発のヒューマンマトリクスに置いて残す、iPhoneの日記アプリです。"><meta property="og:type" content="website"><meta property="og:url" content="https://flangt.github.io/human-cost/guide/"><meta property="og:image" content="https://flangt.github.io/human-cost/img/og.png"><meta name="twitter:card" content="summary_large_image"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F7FAF6;color:#10261D;font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.w{max-width:1040px;margin:0 auto;padding:0 16px}
+.top{text-decoration:none;display:flex;align-items:center;gap:8px;padding:14px 0;font-weight:900;font-size:14px;color:#123F30}.top img{width:28px;height:28px;border-radius:7px;box-shadow:0 0 0 1px #10261d14}
+.hd{background:linear-gradient(#E3F1E7 60%,#F7FAF6)}
+h1{font-size:29px;line-height:1.38;font-weight:900;color:#123F30;margin:4px 0 8px}
+.o{color:#D35400}.bl{color:#3048E0}
+.sub{font-size:14px;font-weight:700;color:#3F5E52}.hit{display:block;font-size:22px;font-weight:900;color:#123F30;line-height:1.5}
+.own{display:inline-block;margin-top:8px;border:2px solid #36D592;background:#fff;border-radius:99px;padding:1px 12px;font-size:12px;font-weight:900;color:#0E7A50}
+.sub strong{background:linear-gradient(transparent 62%,#D9F25E 62%);color:#10261D}
+.board-wrap{background:#fff;border-radius:22px;padding:12px 10px 10px;margin-top:14px;box-shadow:0 14px 34px #123f3021}
+.cap{display:flex;justify-content:space-between;font-size:12px;font-weight:900;padding:0 4px 8px}.cap span:last-child{color:#5A7468;font-weight:700}
+.ax{display:inline-block;border:1px solid #9ADBBE;border-radius:10px;padding:0 9px;font-size:11px;font-weight:900;color:#0B6E48;background:#fff;line-height:19px;white-space:nowrap}
+.bd{text-align:center}.axr{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.grid{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:92px 92px;gap:6px;margin-top:6px;text-align:left}
+.big .grid{grid-template-rows:118px 118px}
+.grid>div{border-radius:12px;padding:7px 9px;font-size:10px;font-weight:900;line-height:1.35}
+.a1{background:#ECE5FC;color:#4A3A86}.a2{background:#FFF3CC;color:#7A5C00;text-align:right}.a3{background:#F3EADB;color:#6B4E2E;display:flex;align-items:flex-end}.a4{background:#FCE3EC;color:#8E3A5E;display:flex;align-items:flex-end;justify-content:flex-end;text-align:right}
+.chip{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 9px 0 3px;border-radius:14px;background:#fff;font-size:11px;font-weight:800;position:relative;border:1px solid;white-space:nowrap}
+.chip.abs{position:absolute;transform:translate(-50%,-50%)}
+.chip.g{border-color:#FF7A1A;box-shadow:0 0 9px #ff7a1a8c}.chip.l{border-color:#4058FF;box-shadow:0 0 9px #4058ff73}
+.chip i{width:22px;height:22px;border-radius:50%;border:1px solid #00c27a99;display:grid;place-items:center}
+.chip svg{width:12px;height:12px;fill:none;stroke:#0E7A50;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.chip b{position:absolute;right:-7px;top:-8px;height:17px;min-width:19px;border-radius:9px;background:#fff;border:1px solid #cfd9d4;font-size:10px;line-height:15px;text-align:center;color:#3F5E52}
+h2{font-size:20px;font-weight:900;color:#123F30;margin:30px 0 10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.s{background:#fff;border-radius:16px;padding:10px 6px 9px;text-align:center;box-shadow:0 4px 12px #123f300f;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px}
+.s .v{height:52px;display:flex;align-items:center;justify-content:center;width:100%}
+.s p{font-size:12px;font-weight:900;line-height:1.4}.s p small{display:block;font-size:10px;color:#0E7A50}
+.slider{width:80%;height:8px;border-radius:9px;background:linear-gradient(90deg,#dde7e2 50%,#FF7A1A 50%,#FF7A1A 80%,#dde7e2 80%);position:relative}.slider:after{content:"";position:absolute;left:80%;top:-7px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;border:4px solid #FF7A1A}
+.txt{font-size:10px;font-weight:900;border-left:3px solid #00C27A;text-align:left;padding-left:6px;line-height:1.5}
+.pc{background:#fff;border-radius:22px;padding:12px 10px 0;margin-bottom:12px;box-shadow:0 8px 22px #123f3017;overflow:hidden;display:flex;flex-direction:column}
+.pc header{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:0 2px}.pc header img{width:52px;height:52px;border-radius:50%}
+.pc header b{display:block;font-size:15px;font-weight:900;line-height:1.35}.pc header small{font-size:11px;color:#5A7468;font-weight:700}
+.bal{margin-left:auto;text-align:right;font-size:26px;font-weight:900;line-height:1}.bal small{display:block;margin-bottom:3px}.bal.p{color:#D35400}.bal.m{color:#3048E0}
+.ins{margin:auto -10px 0;padding:12px 14px 13px;background:#EAF5EF;font-size:16px;font-weight:900;line-height:1.55;text-wrap:balance}
+.pc .bd,.pc .chart{margin-bottom:12px}
+.ins small{display:block;font-size:11px;color:#5A7468;margin-top:2px}.ins em{font-style:normal;color:#B44A00}.ins u{text-decoration:none;color:#2C3EC0}
+.chart{height:232px;display:grid;grid-template-columns:repeat(12,1fr);position:relative;border-radius:12px;background:#F6F9F7;padding:0 6px}
+.col{position:relative}.col i{position:absolute;left:18%;right:18%;border-radius:5px}
+.col i.p{background:linear-gradient(#FFA24D,#F06A00)}.col i.m{background:linear-gradient(#4058FF,#7F8FFF)}
+.ct{position:absolute;left:10px;top:6px;font-size:10px;font-weight:900;color:#5A7468}
+.zero{position:absolute;left:8px;right:8px;top:88px;height:2px;background:#00C27A}
+.memo{position:absolute;left:37%;top:188px;font-size:11px;font-weight:900;color:#2C3EC0;background:#fff;border:1px solid #9daaff;border-radius:99px;padding:1px 10px;white-space:nowrap}
+.memo:before{content:"← "}
+.note{font-size:11px;color:#5A7468;margin:-4px 0 0;text-align:right}
+.priv{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:22px}.priv span{background:#E3F1E7;border-radius:10px;padding:8px;text-align:center;font-size:12px;font-weight:900;color:#123F30}
+.cta{margin-top:22px;background:#123F30;color:#fff;border-radius:22px;padding:20px 18px;text-align:center}.cta p{font-size:18px;font-weight:900;margin-bottom:12px}
+.cta .btn{max-width:380px;margin:0 auto}
+.btn{display:block;background:#fff;color:#123F30;border-radius:14px;padding:13px;font-weight:900;font-size:16px;text-decoration:none}.cta small{display:block;font-size:11px;opacity:.8;margin-top:8px}
+footer a{color:inherit;margin:0 8px}
+footer{font-size:11px;color:#5A7468;text-align:center;padding:18px}
+@media(min-width:900px){.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;padding-bottom:20px}h1{font-size:44px}.sub{font-size:16px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.priv{grid-template-columns:repeat(4,1fr)}.s .v{height:64px}.s p{font-size:15px}.s p small{font-size:12px}}
+</style><body>
+<div class="hd"><div class="w"><a class="top" href="../"><img src="../img/icon.png" alt="">ヒューマン.コスト</a>
+<div class="hero"><div><h1><span class="o">得たもの</span>と<br><span class="bl">失ったもの</span>を、<br>相手ごとにグラフで。</h1>
+<p class="sub">気分だけでなく、<strong>中身まで残したい</strong>なら<br><span class="hit">このアプリがドンピシャ！</span></p><p class="own">独自開発の「ヒューマンマトリクス」搭載</p></div>
+<div class="board-wrap"><div class="cap"><span>ケンジ（友人）との時間</span><span>表示例</span></div><div class="bd big"><span class="ax up">↑ 収穫</span><div class="grid">
+<div class="a1">ストレスだが<br>収穫はあり</div><div class="a2">楽しくて<br>収穫もあり</div><div class="a3">ストレスで<br>損失もあり</div><div class="a4">楽しいけど<br>損失もあり</div><span class="chip g abs" style="left:29%;top:33%"><i><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></i>発見<b>×4</b></span><span class="chip g abs" style="left:73%;top:32%"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i>会話<b>×6</b></span><span class="chip l abs" style="left:68%;top:62%"><i><svg viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg></i>気力<b>×3</b></span><span class="chip l abs" style="left:80%;top:76%"><i><svg viewBox="0 0 24 24"><path d="M6.5 4l5.5 7.5L17.5 4M12 11.5V20M8 13.5h8M8 17h8"/></svg></i>お金<b>×4</b></span></div>
+<div class="axr"><span class="ax">← ストレス</span><span class="ax">↓ 損失</span><span class="ax">楽しい →</span></div></div></div></div></div></div>
+<main class="w">
+<h2>記録は3ステップ</h2>
+<div class="steps">
+<div class="s"><div class="v"><div class="slider"></div></div><p><small>1</small>人を選んで<br>気分を入力</p></div>
+<div class="s"><div class="v"><span class="chip g" style=""><i><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></i>発見</span></div><p><small>2</small>チップを<br>置く</p></div>
+<div class="s"><div class="v"><div class="txt">楽しくても、<br>お金を<br>使いすぎる</div></div><p><small>3</small>傾向が<br>文で出る</p></div></div>
+<h2>直感とは違う「中身」が分かる</h2>
+<div class="cards"><article class="pc"><header><img src="p1.webp" alt=""><div><b>気が重い上司</b><small>職場</small></div><div class="bal m"><small>収支</small>−140</div></header><div class="bd "><span class="ax up">↑ 収穫</span><div class="grid">
+<div class="a1">ストレスだが<br>収穫はあり</div><div class="a2">楽しくて<br>収穫もあり</div><div class="a3">ストレスで<br>損失もあり</div><div class="a4">楽しいけど<br>損失もあり</div><span class="chip g abs" style="left:33%;top:24%"><i><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4 2.5 4H6"/></svg></i>成果<b>×4</b></span><span class="chip g abs" style="left:21%;top:40%"><i><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></i>発見<b>×3</b></span><span class="chip l abs" style="left:25%;top:65%"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i>時間<b>×2</b></span></div>
+<div class="axr"><span class="ax">← ストレス</span><span class="ax">↓ 損失</span><span class="ax">楽しい →</span></div></div><p class="ins">しんどくても、<br><em>成果が出る</em>ことが多い<small>しんどい日 5回中4回</small></p></article><article class="pc"><header><img src="p2.webp" alt=""><div><b>一緒にいて楽しい友人</b><small>友人</small></div><div class="bal p"><small>収支</small>+180</div></header><div class="bd "><span class="ax up">↑ 収穫</span><div class="grid">
+<div class="a1">ストレスだが<br>収穫はあり</div><div class="a2">楽しくて<br>収穫もあり</div><div class="a3">ストレスで<br>損失もあり</div><div class="a4">楽しいけど<br>損失もあり</div><span class="chip g abs" style="left:74%;top:33%"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i>会話<b>×5</b></span><span class="chip l abs" style="left:66%;top:60%"><i><svg viewBox="0 0 24 24"><path d="M6.5 4l5.5 7.5L17.5 4M12 11.5V20M8 13.5h8M8 17h8"/></svg></i>お金<b>×4</b></span><span class="chip l abs" style="left:81%;top:73%"><i><svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 10v4M20.5 10v4M6.5 12h11"/></svg></i>体力<b>×3</b></span></div>
+<div class="axr"><span class="ax">← ストレス</span><span class="ax">↓ 損失</span><span class="ax">楽しい →</span></div></div><p class="ins">楽しくても、<br><u>お金を使いすぎる</u>ことが多い<small>楽しい日 5回中4回</small></p></article><article class="pc"><header><img src="p3.webp" alt=""><div><b>苦手だと思っていた人</b><small>知人</small></div><div class="bal p"><small>収支</small>+120</div></header><div class="chart" role="img" aria-label="1回ごとの収支の棒グラフ。12回中9回がプラス"><span class="ct">1回ごとの収支</span><div class="zero"></div><div class="col"><i class="p" style="height:32.0px;top:56.0px"></i></div><div class="col"><i class="p" style="height:48.0px;top:40.0px"></i></div><div class="col"><i class="p" style="height:16.0px;top:72.0px"></i></div><div class="col"><i class="m" style="height:128.0px;top:90px"></i></div><div class="col"><i class="p" style="height:32.0px;top:56.0px"></i></div><div class="col"><i class="p" style="height:64.0px;top:24.0px"></i></div><div class="col"><i class="p" style="height:48.0px;top:40.0px"></i></div><div class="col"><i class="m" style="height:16.0px;top:90px"></i></div><div class="col"><i class="p" style="height:32.0px;top:56.0px"></i></div><div class="col"><i class="p" style="height:48.0px;top:40.0px"></i></div><div class="col"><i class="m" style="height:32.0px;top:90px"></i></div><div class="col"><i class="p" style="height:48.0px;top:40.0px"></i></div><span class="memo">強く残っている1回</span></div><p class="ins">嫌な記憶は強烈。<br>でも<em>12回中9回</em>はプラス<small>記録を並べると分かる</small></p></article></div><p class="note">画面と数字は表示例です</p>
+<div class="priv"><span>記録は端末の中だけ</span><span>登録・ログイン不要</span><span>Face IDでロック</span><span>通知に名前は出ない</span></div>
+<div class="cta"><p>今日会った1人から、残してみる。</p><a class="btn" href="https://apps.apple.com/jp/app/id6812669561?pt=129462714&ct=site&mt=8">App Storeで見る</a><small>iPhone用・無料（広告・アプリ内課金あり）</small></div>
+</main><footer><a href="../">アプリの紹介ページ</a><a href="https://flangt.github.io/humancost-legal/privacy-policy.html">プライバシーポリシー</a><br>© 2026 FLANGT</footer><!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5194c31107194085b17aa348154d0283"}'></script><!-- End Cloudflare Web Analytics --></body></html>
